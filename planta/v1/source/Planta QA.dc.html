@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+
+<link rel="stylesheet" href="styles.css">
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+</head>
+<body>
+<x-dc>
+<helmet>
+  <meta name="design_doc_mode" content="canvas">
+  
+  
+  <style>html,body{margin:0}a{color:var(--primary)}a:hover{color:color-mix(in oklch,var(--primary),#000 15%)}</style>
+</helmet>
+<div style="padding:64px; background:var(--secondary); color:var(--foreground); font-family:var(--font-sans); display:grid; gap:72px; width:max-content">
+  <header style="display:grid; gap:8px; max-width:760px">
+    <h1 style="margin:0; font-size:var(--text-3xl); font-weight:600; letter-spacing:var(--tracking-tight)">Planta · protótipo v1 · QA</h1>
+    <p style="margin:0; font-size:var(--text-base); color:var(--muted-foreground); text-wrap:pretty">Cada linha é um estado congelado da <a href="#">Planta</a>, das Empresas executoras e do Local, em mobile 390 × 844 e desktop 1280 × 800, claro e escuro. A planta é um desenho de exemplo; a foto do pin é um bloco neutro, porque o app mostra a foto enviada. Gerente é o papel padrão; a coluna Papel diz quando outro papel muda a tela.</p>
+  </header>
+  <sc-for list="{{ groups }}" as="g" hint-placeholder-count="4">
+    <section style="display:grid; gap:48px">
+      <h2 style="margin:0; font-size:var(--text-2xl); font-weight:600; letter-spacing:var(--tracking-tight)">{{ g.title }}</h2>
+      <sc-for list="{{ g.rows }}" as="row" hint-placeholder-count="3">
+        <div data-screen-label="{{ row.id }}" style="display:grid; gap:12px">
+          <div style="display:flex; align-items:baseline; gap:12px">
+            <span style="font-family:var(--font-mono); font-size:var(--text-sm); color:var(--muted-foreground)">{{ row.id }}</span>
+            <span style="font-size:var(--text-lg); font-weight:600">{{ row.title }}</span>
+            <span style="font-size:var(--text-sm); color:var(--muted-foreground)">{{ row.note }}</span>
+          </div>
+          <sc-if value="{{ row.placeholder }}" hint-placeholder-val="{{ true }}">
+            <div style="width:3436px; height:844px; border-radius:24px; background:var(--muted); display:grid; place-items:center; color:var(--muted-foreground); font-size:var(--text-sm)">Carregando {{ row.id }}…</div>
+          </sc-if>
+          <sc-if value="{{ row.shown }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex; gap:32px; align-items:flex-start">
+              <div style="display:grid; gap:8px"><span style="font-size:var(--text-sm); color:var(--muted-foreground)">Mobile · claro</span>
+                <div style="width:390px; height:844px; border-radius:24px; overflow:hidden; box-shadow:var(--ring-hairline),var(--shadow-md); background:#fff"><dc-import style="display:block; width:100%; height:100%" name="Planta" screen="{{ row.screen }}" state="{{ row.state }}" role="{{ row.role }}" theme="light" viewport="mobile" framed="{{ true }}" hint-size="390px,844px"></dc-import></div></div>
+              <div style="display:grid; gap:8px"><span style="font-size:var(--text-sm); color:var(--muted-foreground)">Mobile · escuro</span>
+                <div style="width:390px; height:844px; border-radius:24px; overflow:hidden; box-shadow:var(--ring-hairline),var(--shadow-md); background:#081830"><dc-import style="display:block; width:100%; height:100%" name="Planta" screen="{{ row.screen }}" state="{{ row.state }}" role="{{ row.role }}" theme="dark" viewport="mobile" framed="{{ true }}" hint-size="390px,844px"></dc-import></div></div>
+              <div style="display:grid; gap:8px"><span style="font-size:var(--text-sm); color:var(--muted-foreground)">Desktop · claro</span>
+                <div style="width:1280px; height:800px; border-radius:12px; overflow:hidden; box-shadow:var(--ring-hairline),var(--shadow-md); background:#fff"><dc-import style="display:block; width:100%; height:100%" name="Planta" screen="{{ row.screen }}" state="{{ row.state }}" role="{{ row.role }}" theme="light" viewport="desktop" framed="{{ true }}" hint-size="1280px,800px"></dc-import></div></div>
+              <div style="display:grid; gap:8px"><span style="font-size:var(--text-sm); color:var(--muted-foreground)">Desktop · escuro</span>
+                <div style="width:1280px; height:800px; border-radius:12px; overflow:hidden; box-shadow:var(--ring-hairline),var(--shadow-md); background:#081830"><dc-import style="display:block; width:100%; height:100%" name="Planta" screen="{{ row.screen }}" state="{{ row.state }}" role="{{ row.role }}" theme="dark" viewport="desktop" framed="{{ true }}" hint-size="1280px,800px"></dc-import></div></div>
+            </div>
+          </sc-if>
+        </div>
+      </sc-for>
+    </section>
+  </sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const GROUPS = [
+  ["Subir planta · /projects/:id/locations/:loc/plan", [
+    ["P1", "Unidade sem planta", "plan", "p1-empty", "manager", "Estado vazio da Planta: leva a subir a planta"],
+    ["P1b", "Disciplina sem planta própria", "plan", "p1-empty-disc", "manager", "A Hidráulica ainda não tem planta aqui; os pins dela ficam na Geral"],
+    ["P2", "Escolher o arquivo", "plan", "p2-pick", "manager", "Imagem PNG ou JPG, ou PDF, até 25 MB"],
+    ["P2b", "Arquivo escolhido", "plan", "p2-chosen", "manager", "Geral por padrão; a disciplina decide quais pins a planta aceita"],
+    ["P2c", "PDF com várias páginas", "plan", "p2-pdfpages", "manager", "A pessoa escolhe a página que vira a planta"],
+    ["P2d", "Enviando", "plan", "p2-sending", "manager", "Barra de progresso; o arquivo não muda enquanto sobe"],
+    ["P2e", "Falha com tentar de novo", "plan", "p2-failed", "manager", "O arquivo continua escolhido"],
+    ["P2f", "Tipo de arquivo inválido", "plan", "p2-invalid", "manager", ""],
+    ["P2g", "Arquivo grande demais", "plan", "p2-toobig", "manager", ""],
+    ["P2h", "Subir outra planta", "plan", "p2-another", "manager", "A nova convive com a anterior, na mesma disciplina"],
+  ]],
+  ["Ver a planta · zoom, pan e pins sobrepostos", [
+    ["P3", "Planta Geral com pins", "plan", "p3-geral", "manager", "Pins de Hidráulica (H, azul) e Elétrica (E, âmbar); o concluído é cinza com marca de feito"],
+    ["P3b", "Com zoom", "plan", "p3-zoom", "manager", "Os pins mantêm o tamanho; os três do banheiro se separam"],
+    ["P3c", "Três pins no mesmo ponto", "plan", "p3-cluster", "manager", "O marcador com número abre a lista"],
+    ["P3d", "Filtro", "plan", "p3-filter", "manager", "Só pendentes de Elétrica; é só vista, nada é apagado"],
+    ["P3e", "Só Elétrica", "plan", "p3-elefilter", "manager", "O mesmo filtro, pelos botões da barra"],
+    ["P3f", "Carregando", "plan", "p3-loading", "manager", ""],
+    ["P3g", "Falha ao abrir", "plan", "p3-loadfail", "manager", ""],
+    ["P6", "Planta de Hidráulica", "plan", "p6-hid", "manager", "Só pins de Hidráulica, e só os criados nesta planta"],
+    ["P7", "Plantas da unidade", "plan", "p7-plans", "manager", "Duas plantas de Hidráulica convivem; a pessoa escolhe em qual trabalha"],
+    ["P7b", "Excluir planta", "plan", "p7-delplan", "manager", "Só o gerente da obra exclui; o diálogo conta o que se perde"],
+  ]],
+  ["Criar o pin · tocar na planta", [
+    ["C1", "Toque na planta", "plan", "p4-new", "assistant", "O marcador fica no ponto; a Disciplina da Geral não tem escolha pré-marcada"],
+    ["C2", "Pin preenchido na Geral", "plan", "p4-filled", "assistant", "Escolher Hidráulica já traz a Hellers, que dá para trocar"],
+    ["C3", "Campos que faltam", "plan", "p4-errors", "assistant", "Cada erro fica no seu campo"],
+    ["C4", "Planta de disciplina", "plan", "p4-locked", "assistant", "Disciplina herdada e travada"],
+    ["C5", "Disciplina sem empresa padrão", "plan", "p4-noco", "assistant", "Pintura: aparece “sem empresa”, nunca em branco"],
+    ["C6", "Trocar a empresa do pin", "plan", "p4-companypick", "assistant", "Vale só para este pin"],
+    ["C7", "Criando", "plan", "p4-sending", "assistant", ""],
+    ["C8", "Falha com tentar de novo", "plan", "p4-failed", "assistant", "O rascunho continua; o novo envio não cria o pin duas vezes (id gerado no aparelho)"],
+    ["C9", "Disciplina por escolher", "plan", "p4-nodisc", "assistant", "Criar pede a escolha"],
+  ]],
+  ["Abrir, concluir, editar e excluir", [
+    ["D1", "Pin pendente", "plan", "p5-open", "assistant", "Marcar como concluído é o botão principal"],
+    ["D2", "Pin concluído", "plan", "p5-done", "assistant", "Cinza, com a marca de feito e a data"],
+    ["D3", "Editando", "plan", "p5-edit", "assistant", "Descrição, cômodo e empresa; disciplina e posição não mudam"],
+    ["D4", "Excluir", "plan", "p5-delete", "assistant", "Quem criou o pin e o gerente excluem"],
+    ["D5", "Pin de outra pessoa", "plan", "p5-noperm", "assistant", "Assistente edita, mas não exclui pin de outro"],
+    ["D6", "Admin só consulta", "plan", "p5-open", "admin", "Sem criar, concluir, editar nem excluir"],
+    ["D7", "Obra entregue", "plan", "p8-delivered", "manager", "Tudo só para ler"],
+  ]],
+  ["Empresas executoras · Configuração", [
+    ["E1", "Empresas da obra", "empresas", "e1-list", "manager", "Cada empresa mostra onde é usada"],
+    ["E2", "Adicionar", "empresas", "e2-add", "manager", ""],
+    ["E3", "Nome em uso", "empresas", "e3-dup", "manager", "Ignora maiúsculas, acentos e espaços repetidos"],
+    ["E4", "Nenhuma empresa", "empresas", "e4-empty", "manager", ""],
+    ["E5", "Renomear", "empresas", "e5-rename", "manager", "O novo nome vale nas unidades e nos pins"],
+    ["E6", "Remover empresa em uso", "empresas", "e6-inuse", "manager", "Não remove; diz onde ela está"],
+    ["E7", "Obra entregue", "empresas", "e7-delivered", "manager", "Só para ler"],
+  ]],
+  ["Local · empresa por disciplina e pins da unidade", [
+    ["L1", "Unidade 201", "local", "d1-local", "manager", "Empresa padrão por disciplina, plantas e pins"],
+    ["L2", "Trocar a empresa padrão", "local", "d2-change", "manager", "Vale para pins novos; os que existem não mudam"],
+    ["L3", "Disciplina sem empresa", "local", "d3-noco", "manager", "Elétrica sem empresa: “sem empresa”"],
+    ["L4", "Aplicar ao andar", "local", "d4-floor", "manager", "Copia o padrão para as unidades do andar"],
+    ["L5", "Obra entregue", "local", "d6-delivered", "manager", "Só para ler"],
+  ]],
+];
+const ORDER = GROUPS.flatMap(g => g[1].map(r => r[0]));
+class Component extends DCLogic {
+  state = { seen: 0 };
+  componentDidMount() { this.scan = setInterval(() => { if (this.state.seen >= ORDER.length) return clearInterval(this.scan); this.setState(s => ({ seen: s.seen + 1 })); }, 400); }
+  componentWillUnmount() { clearInterval(this.scan); }
+  renderVals() {
+    const seen = this.state.seen;
+    return { groups: GROUPS.map(([title, rows]) => ({ title, rows: rows.map(([id, t, screen, state, role, note]) => { const shown = ORDER.indexOf(id) < seen; return { id, title: t, screen, state, role, note: note || "", shown, placeholder: !shown }; }) })) };
+  }
+}
+</script>
+</body>
+</html>
