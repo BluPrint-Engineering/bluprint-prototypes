@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+<x-dc>
+<helmet>
+  <style>
+    html,body{margin:0;height:100%}
+    .cv-btnrow{display:flex;gap:var(--space-2);flex-wrap:wrap;align-items:center}
+    .cv-card{border-radius:var(--radius-xl);background:var(--card);box-shadow:var(--ring-hairline);overflow:hidden}
+    .cv-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:var(--space-3);align-items:center;min-height:64px;padding:var(--space-3) var(--space-3) var(--space-3) var(--space-4);border-top:1px solid var(--border)}
+    .cv-row:first-child{border-top:0}
+    .cv-row__main{display:grid;gap:2px;min-width:0}
+    .cv-row__name{font-size:var(--text-base);font-weight:500;overflow-wrap:anywhere}
+    .cv-row__meta{font-size:var(--text-sm);color:var(--muted-foreground);overflow-wrap:anywhere}
+    .cv-row__acts{display:flex;gap:var(--space-1);align-items:center}
+    .cv-pick{display:grid;grid-template-columns:auto minmax(0,1fr) 22px;gap:var(--space-3);align-items:center;width:100%;min-height:56px;padding:var(--space-2) var(--space-3);border:0;border-top:1px solid var(--border);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+    .cv-pick:first-of-type{border-top:0}
+    .cv-pick:hover{background:var(--muted)}
+    .cv-pick[aria-pressed="true"]{background:var(--accent);color:var(--accent-foreground);box-shadow:inset 0 0 0 2px var(--primary)}
+    .cv-group{padding:var(--space-2) var(--space-3);font-size:var(--text-xs);font-weight:600;color:var(--muted-foreground);background:var(--muted)}
+    .cv-ta{width:100%;min-height:132px;padding:var(--space-3);border-radius:var(--radius-lg);border:1px solid var(--input);background:var(--background);color:var(--foreground);font:inherit;font-size:var(--text-base);line-height:var(--leading-normal);resize:vertical;box-sizing:border-box}
+    .cv-ta--bad{border-color:var(--destructive);box-shadow:0 0 0 3px color-mix(in oklch,var(--destructive) 25%,transparent)}
+    .cv-chip{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 var(--space-3);border-radius:999px;background:var(--muted);font-size:var(--text-sm);max-width:100%;overflow-wrap:anywhere}
+    .cv-chip--bad{background:transparent;box-shadow:inset 0 0 0 1px var(--destructive);color:var(--destructive)}
+    .cv-kv{display:grid;gap:2px}
+    .cv-kv__k{font-size:var(--text-sm);color:var(--muted-foreground)}
+    .cv-lock{display:flex;align-items:center;gap:var(--space-2);font-size:var(--text-sm);color:var(--muted-foreground)}
+    .cv-mail{align-content:start;background:#eef2f7;padding:var(--space-4);display:grid;gap:var(--space-3);color:#081830}
+    .cv-mail__head{display:grid;gap:0;line-height:1.5;font-size:var(--text-sm);color:#4b5b72}
+    .cv-mail__card{background:#fff;border-radius:var(--radius-xl);padding:var(--space-6) var(--space-5);display:grid;gap:var(--space-4);box-shadow:0 1px 3px rgba(8,24,48,.12);max-width:520px;width:100%;box-sizing:border-box;justify-self:center}
+    .cv-mail__btn{display:block;text-align:center;padding:14px 20px;border-radius:10px;background:#0068f0;color:#fff;font-weight:600;text-decoration:none}
+    .cv-mail__small{font-size:13px;color:#4b5b72;line-height:1.5;overflow-wrap:anywhere}
+    .cv-mail__hr{border:0;border-top:1px solid #dde4ed;margin:0}
+    .cv-m .bp-alert-dialog-root{justify-content:flex-end;align-items:stretch;padding:0}
+    .cv-m .bp-alert-dialog{width:auto;max-width:none;border-radius:var(--radius-xl) var(--radius-xl) 0 0}
+    .cv-m .bp-alert-dialog__footer{flex-direction:column-reverse;justify-content:flex-start}
+    .cv-m .bp-alert-dialog__footer .bp-btn{width:100%;height:var(--control-h-lg)}
+    .cv-sheet-foot{width:100%;display:flex;gap:var(--space-2);flex-direction:column-reverse}
+    .cv-sheet-foot .bp-btn{width:100%;height:var(--control-h-lg)}
+    .cv-desk .cv-sheet-foot{flex-direction:row;justify-content:flex-end}
+    .cv-desk .cv-sheet-foot .bp-btn{width:auto;height:var(--control-h-md,44px)}
+    .cv-desk .bp-sheet-root{align-items:center;justify-content:center}
+    .cv-desk .bp-sheet{width:520px;border-radius:var(--radius-xl);max-height:calc(100% - 96px)}
+  </style>
+</helmet>
+<div ref="{{ rootRef }}" class="{{ themeClass }}" style="position:relative; display:flex; flex-direction:column; height:{{ rootH }}; overflow:hidden; background:var(--background); color:var(--foreground); font-family:var(--font-sans)">
+  <div style="flex:1; min-height:0; display:flex; flex-direction:column; overflow-y:auto; overflow-x:hidden">{{ view }}</div>
+  {{ layer }}
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;theme&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;light&quot;, &quot;dark&quot;], &quot;default&quot;: &quot;light&quot;, &quot;tsType&quot;: &quot;&#x27;light&#x27;|&#x27;dark&#x27;&quot;, &quot;section&quot;: &quot;Demo&quot;}, &quot;viewport&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;auto&quot;, &quot;mobile&quot;, &quot;desktop&quot;], &quot;default&quot;: &quot;auto&quot;, &quot;tsType&quot;: &quot;&#x27;auto&#x27;|&#x27;mobile&#x27;|&#x27;desktop&#x27;&quot;, &quot;section&quot;: &quot;Demo&quot;}, &quot;role&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;admin&quot;, &quot;manager&quot;, &quot;assistant&quot;], &quot;default&quot;: &quot;admin&quot;, &quot;tsType&quot;: &quot;&#x27;admin&#x27;|&#x27;manager&#x27;|&#x27;assistant&#x27;&quot;, &quot;section&quot;: &quot;Demo&quot;}, &quot;state&quot;: {&quot;editor&quot;: &quot;string&quot;, &quot;default&quot;: &quot;P1&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Demo&quot;}, &quot;framed&quot;: {&quot;editor&quot;: null, &quot;default&quot;: false, &quot;tsType&quot;: &quot;boolean&quot;}}">
+const ORG = "Construtora Atlas";
+const OBRA = "Casa Moinhos";
+const USERS = {
+  admin: { name: "Carla Mendes", email: "carla@construtoraatlas.com.br", label: "Admin da construtora" },
+  manager: { name: "Rafael Souza", email: "rafael.souza@construtoraatlas.com.br", label: "Gerente de obra" },
+  assistant: { name: "Paula Rocha", email: "paula.rocha@construtoraatlas.com.br", label: "Assistente de obra" },
+};
+const ROLE = { admin: "Admin", manager: "Gerente de obra", assistant: "Assistente de obra" };
+const ROLE_PL = { manager: "Gerentes de obra", assistant: "Assistentes de obra" };
+const ERR_NET = "Confira sua conexão e tente de novo.";
+const PEOPLE = [
+  { name: "Carla Mendes", email: "carla@construtoraatlas.com.br", role: "admin", obras: [] },
+  { name: "Rafael Souza", email: "rafael.souza@construtoraatlas.com.br", role: "manager", obras: [["Casa Moinhos", "manager"], ["Torre Verde", "manager"]] },
+  { name: "Paula Rocha", email: "paula.rocha@construtoraatlas.com.br", role: "assistant", obras: [["Casa Moinhos", "assistant"]] },
+  { name: "Gui Lima", email: "gui.lima@construtoraatlas.com.br", role: "assistant", obras: [["Torre Verde", "manager"]] },
+  { name: "Bia Campos", email: "bia.campos@construtoraatlas.com.br", role: "manager", obras: [] },
+];
+const PENDING = [
+  { email: "marina.alves@construtoraatlas.com.br", role: "assistant", obra: "Casa Moinhos", info: "Enviado há 2 dias · expira em 5 dias", expired: false },
+  { email: "tiago.pires@construtoraatlas.com.br", role: "manager", obra: null, info: "Enviado há 3 dias · expira em 4 dias", expired: false },
+  { email: "joana.reis@construtoraatlas.com.br", role: "assistant", obra: null, info: "Enviado há 9 dias", expired: true },
+];
+const TEAM = [
+  { name: "Rafael Souza", email: "rafael.souza@construtoraatlas.com.br", role: "manager", def: "manager" },
+  { name: "Paula Rocha", email: "paula.rocha@construtoraatlas.com.br", role: "assistant", def: "assistant" },
+];
+const STATES = ["P1","P2","P3","P3b","P4","P5","V1","V1b","V1c","V1d","O1","O2","O3","O4","O4b","O5","O6","O7","O8","O8b","O8c","O9","E1","E2","A1","A1b","A1c","A2","A3","A3b","A4","A5","A6","A7","A8","A9"];
+
+const norm = s => String(s || "").toLowerCase().trim();
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+class Component extends DCLogic {
+  state = { w: 1280, id: null, dark: null };
+  rootRef = React.createRef();
+  DS() { return window.BluPrintDesignSystem_d4fa62 || {}; }
+  prop(k) { try { const u = new URLSearchParams(window.location.search).get(k); if (u != null) return u; } catch (e) { /* no location */ } return this.props ? this.props[k] : undefined; }
+  frozen() { const s = this.prop("state"); return s != null && s !== "live"; }
+  cur() { return this.state.id || (STATES.includes(this.prop("state")) ? this.prop("state") : "P1"); }
+  role() { return this.prop("role") ?? "admin"; }
+  isDark() { return this.prop("theme") === "dark"; }
+  isDesk() { const vp = this.prop("viewport") ?? "auto"; return vp === "desktop" || (vp !== "mobile" && this.state.w >= 768); }
+  componentDidMount() {
+    const el = this.rootRef.current;
+    if (el && window.ResizeObserver) { this.ro = new ResizeObserver(([e]) => this.setState({ w: e.contentRect.width })); this.ro.observe(el); }
+  }
+  componentWillUnmount() { if (this.ro) this.ro.disconnect(); }
+  to = id => e => { if (e && e.preventDefault) e.preventDefault(); if (!this.frozen()) this.setState({ id }); };
+  ic(name, size) { const DS = this.DS(); return DS.Icon ? React.createElement(DS.Icon, { name, size: size || 20 }) : null; }
+
+  renderVals() {
+    const DS = this.DS(), h = React.createElement, desk = this.isDesk(), id = this.cur(), role = this.role();
+    const ic = (n, s) => this.ic(n, s), to = this.to;
+    const B = (props, ...kids) => h(DS.Button, props, ...kids);
+    const person = (name) => h(DS.Avatar, { name, size: "md" });
+    const roleBadge = (r, tone) => h(DS.Badge, { tone: tone || "neutral" }, ROLE[r]);
+    const grid = (...kids) => h("div", { style: { display: "grid", gap: "var(--space-4)" } }, ...kids);
+    const sec = (title, ...kids) => h("section", { style: { display: "grid", gap: "var(--space-3)" } }, h("h2", { style: { margin: 0, fontSize: "var(--text-lg)", fontWeight: 600 } }, title), ...kids);
+    const muted = (t) => h("p", { style: { margin: 0, fontSize: "var(--text-sm)", color: "var(--muted-foreground)", lineHeight: "var(--leading-normal)", textWrap: "pretty" } }, t);
+    const text = (t) => h("p", { style: { margin: 0, fontSize: "var(--text-base)", lineHeight: "var(--leading-normal)", textWrap: "pretty" } }, t);
+    const user = USERS[role] || USERS.admin;
+    const pad = desk ? "var(--space-8)" : "var(--page-pad)";
+
+    // Shell: header with logo and account, then a band with the way back and the title.
+    const shell = ({ back, backTo, title, meta, actions, body, bare, narrow }) => h(React.Fragment, null,
+      h("header", { style: { borderBottom: "1px solid var(--border)", background: "var(--background)" } },
+        h("div", { style: { maxWidth: "var(--content-max-wide)", margin: "0 auto", height: desk ? 64 : 56, padding: "0 " + pad, display: "flex", alignItems: "center", justifyContent: "space-between" } },
+          h(DS.Logo, { wordmark: true, tone: this.isDark() ? "white" : "gradient", size: desk ? 28 : 24 }),
+          bare ? null : h(DS.Button, { variant: "ghost", size: desk ? "md" : "icon", "aria-label": "Conta de " + user.name, style: desk ? { gap: "var(--space-2)" } : null }, h(DS.Avatar, { name: user.name, size: "md" }), desk ? h("span", null, user.name) : null))),
+      bare ? null : h("div", { style: { borderBottom: "1px solid var(--border)" } },
+        h("div", { style: { maxWidth: "var(--content-max-wide)", margin: "0 auto", padding: "var(--space-2) " + pad + " var(--space-4)", display: "grid", gap: "var(--space-2)" } },
+          back ? h("button", { type: "button", onClick: backTo || to("P1"), style: { justifySelf: "start", display: "inline-flex", alignItems: "center", gap: 4, minHeight: "var(--tap-min)", marginLeft: -6, padding: "0 8px 0 0", background: "none", border: 0, color: "var(--muted-foreground)", font: "inherit", fontSize: "var(--text-sm)", fontWeight: 500, cursor: "pointer" } }, ic("chevron-left", 20), back) : null,
+          h("div", { style: { display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: "var(--space-4)", flexWrap: "wrap" } },
+            h("div", { style: { display: "grid", gap: "var(--space-2)", minWidth: 0, flex: "1 1 16rem" } },
+              h("h1", { style: { margin: 0, fontSize: desk ? "var(--text-3xl)" : "var(--text-2xl)", fontWeight: 600, letterSpacing: "var(--tracking-tight)", lineHeight: "var(--leading-tight)", textWrap: "balance" } }, title),
+              meta ? h("div", { style: { display: "flex", gap: "var(--space-3)", alignItems: "center", flexWrap: "wrap", fontSize: "var(--text-sm)", color: "var(--muted-foreground)" } }, meta) : null),
+            actions ? h("div", { className: "cv-btnrow" }, actions) : null))),
+      h("main", { style: { width: "100%", maxWidth: narrow ? "var(--content-max)" : "var(--content-max-wide)", margin: "0 auto", padding: "var(--space-5) " + pad + " var(--space-8)", boxSizing: "border-box", display: "grid", gap: "var(--space-5)", alignContent: "start" } }, body));
+
+    const menuBtn = (label) => B({ variant: "ghost", size: "icon", "aria-label": label || "Mais ações" }, ic("ellipsis", 20));
+    const roleSeg = (value, allowed) => h(DS.SegmentedControl, { label: "Papel", block: true, value, options: [
+      { value: "manager", label: "Gerente de obra" }, { value: "assistant", label: "Assistente de obra" }].filter(o => !allowed || allowed.includes(o.value)), onChange: () => {} });
+        const sheetFoot = (...kids) => h("div", { className: "cv-sheet-foot" }, ...kids);
+    const dialog = (props, ...kids) => h(DS.AlertDialog, Object.assign({ open: true, contained: true, onClose: to(props.back || "P1"), onAction: () => {} }, props), ...kids);
+
+    let view = null, layer = null;
+
+    // People list (RF-113, RF-136)
+    const peopleBody = (tab, menuOpen) => grid(
+      h("div", { style: { display: "flex", gap: "var(--space-3)", alignItems: "center", flexWrap: "wrap" } },
+        h("div", { style: { flex: desk ? "0 0 320px" : "1 1 100%" } }, h(DS.SegmentedControl, { label: "Lista", block: true, value: tab, onChange: () => {}, options: [{ value: "people", label: "Pessoas (5)" }, { value: "invites", label: "Convites (3)" }] }))),
+      tab === "people"
+        ? h("div", { className: "cv-card" }, ...PEOPLE.map((p, i) => h("div", { className: "cv-row", key: p.email, style: menuOpen && i === 3 ? { background: "var(--muted)" } : null },
+          person(p.name),
+          h("div", { className: "cv-row__main" },
+            h("span", { className: "cv-row__name" }, p.name, "  ", roleBadge(p.role, p.role === "admin" ? "primary" : "neutral")),
+            h("span", { className: "cv-row__meta" }, p.email),
+            p.role === "admin" ? h("span", { className: "cv-row__meta" }, "Todas as obras") : p.obras.length
+              ? h("span", { className: "cv-row__meta" }, p.obras.map(o => o[0] + " (" + (o[1] === p.role ? ROLE[o[1]].toLowerCase() : ROLE[o[1]].toLowerCase() + ", padrão " + ROLE[p.role].toLowerCase()) + ")").join(" · "))
+              : h("span", { className: "cv-row__meta" }, "Sem obra")),
+          p.role === "admin" ? null : h("div", { className: "cv-row__acts" }, menuBtn("Ações de " + p.name)))))
+        : h("div", { className: "cv-card" }, ...PENDING.map(p => h("div", { className: "cv-row", key: p.email, style: { gridTemplateColumns: "auto minmax(0,1fr)" } },
+          h("span", { style: { display: "grid", placeItems: "center", width: 40, height: 40, borderRadius: 999, background: "var(--muted)", color: "var(--muted-foreground)" } }, ic("mail", 20)),
+          h("div", { className: "cv-row__main" },
+            h("span", { className: "cv-row__name" }, p.email),
+            h("span", { className: "cv-row__meta" }, ROLE[p.role] + " · " + (p.obra || "Sem obra")),
+            h("span", { className: "cv-row__meta", style: { display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" } }, p.expired ? h(DS.Badge, { tone: "danger", icon: ic("circle-alert", 14) }, "Expirado") : null, p.info),
+            h("div", { className: "cv-btnrow", style: { marginTop: "var(--space-2)" } },
+              B({ variant: "outline", size: "sm", iconStart: ic("refresh-cw", 16), onClick: to("P2") }, "Reenviar"),
+              B({ variant: "ghost", size: "sm", onClick: to("P4") }, "Cancelar convite")))))));
+    const peopleShell = (tab, body) => shell({ title: "Pessoas", meta: h("span", null, ORG + " · " + PEOPLE.length + " pessoas, 3 convites pendentes"), actions: B({ iconStart: ic("plus", 20), onClick: to("V1") }, "Convidar pessoas"), body: body || peopleBody(tab) });
+
+    if (id === "P1") view = peopleShell("people");
+    else if (id === "P2") view = peopleShell("invites");
+    else if (id === "P3") { view = peopleShell("people", peopleBody("people", true)); layer = h("div", { style: { position: "absolute", inset: 0 } }, h("div", { className: "bp-sheet__scrim", style: { position: "absolute", inset: 0 } }),
+      h("div", { role: "menu", "aria-label": "Ações de Gui Lima", style: { position: "absolute", left: desk ? "auto" : 16, right: 16, top: desk ? 380 : 420, width: desk ? 300 : "auto", padding: 4, borderRadius: "var(--radius-lg)", background: "var(--popover)", boxShadow: "var(--ring-hairline),var(--shadow-md)", display: "grid" } },
+        h(DS.DropdownMenuLabel, null, "Gui Lima"),
+        h(DS.DropdownMenuItem, { icon: ic("sliders-horizontal", 18) }, "Alterar o papel padrão"),
+        h(DS.DropdownMenuItem, { icon: ic("building-2", 18) }, "Alterar o papel em Torre Verde"),
+        h(DS.DropdownMenuSeparator, null),
+        h(DS.DropdownMenuItem, { icon: ic("trash-2", 18), destructive: true }, "Remover da construtora"))); }
+    else if (id === "P3b") { view = peopleShell("people"); layer = dialog({ title: "Remover Gui Lima da construtora?", actionLabel: "Remover da construtora", actionVariant: "destructive", back: "P1" },
+      h("div", { style: { display: "grid", gap: "var(--space-2)" } }, text("Gui Lima sai de Torre Verde e perde o acesso à conta da " + ORG + "."), text("Pins e fotos que criou continuam nas obras. A conta dele continua existindo, e outra construtora pode convidá-lo."))); }
+    else if (id === "P4") { view = peopleShell("invites"); layer = dialog({ title: "Cancelar o convite de marina.alves@construtoraatlas.com.br?", actionLabel: "Cancelar convite", actionVariant: "destructive", back: "P2" },
+      text("O link do e-mail deixa de funcionar. Para ela entrar em " + OBRA + ", você envia outro convite.")); }
+    else if (id === "P5") view = shell({ title: "Pessoas", meta: h("span", null, ORG + " · só você por enquanto"), actions: B({ iconStart: ic("plus", 20), onClick: to("V1") }, "Convidar pessoas"),
+      body: h("div", { className: "cv-card", style: { padding: "var(--space-8) var(--space-5)", display: "grid", gap: "var(--space-3)", justifyItems: "start" } },
+        h("span", { style: { color: "var(--muted-foreground)" } }, ic("users", 28)),
+        h("h2", { style: { margin: 0, fontSize: "var(--text-lg)" } }, "Ninguém na equipe ainda"),
+        muted("Convide gerentes e assistentes de obra pelo e-mail. Depois, vincule cada um às obras."),
+        B({ iconStart: ic("plus", 20), onClick: to("V1") }, "Convidar pessoas")) });
+
+    // Batch invite (RF-127), from the organization panel: no obra.
+    else if (id.startsWith("V")) {
+      view = peopleShell("people");
+      const bad = id === "V1b" || id === "V1c" || id === "V1d";
+      const sent = id === "V1c";
+      const emails = "marina.alves@construtoraatlas.com.br, bruno.dias@construtoraatlas.com.br\nlea.moraes@construtoraatlas.com.br\nsilva@outra";
+      const form = h("div", { style: { display: "grid", gap: "var(--space-4)" } },
+        h(DS.Field, { label: "E-mails", htmlFor: "v-emails", hint: id === "V1" ? "Cole vários de uma vez, separados por vírgula, espaço ou linha." : undefined, error: id === "V1b" ? "1 e-mail está incompleto. Corrija ou apague." : undefined },
+          h("textarea", { id: "v-emails", className: "cv-ta" + (id === "V1b" ? " cv-ta--bad" : ""), defaultValue: id === "V1" ? "" : emails, placeholder: "nome@construtora.com.br", "aria-invalid": id === "V1b" })),
+        id === "V1b" ? h("div", { style: { display: "flex", gap: 8, flexWrap: "wrap" } },
+          ["marina.alves@construtoraatlas.com.br", "bruno.dias@construtoraatlas.com.br", "lea.moraes@construtoraatlas.com.br"].map(e => h("span", { className: "cv-chip", key: e }, ic("check", 16), e)),
+          h("span", { className: "cv-chip cv-chip--bad" }, ic("circle-alert", 16), "silva@outra: e-mail incompleto")) : null,
+        id === "V1b" ? muted("3 convites prontos para enviar. marina.alves já tem um convite pendente e vai receber um novo link.") : null,
+        h("div", { style: { display: "grid", gap: "var(--space-2)" } }, h("span", { style: { fontSize: "var(--text-sm)", fontWeight: 500 } }, "Papel padrão"), roleSeg("assistant"),
+          muted("O papel padrão grava o papel da pessoa na construtora. Em cada obra, você ainda confirma o papel.")));
+      const result = h("div", { style: { display: "grid", gap: "var(--space-3)" } },
+        h(DS.Alert, { tone: "success", title: "3 convites enviados" }, "Cada pessoa tem 7 dias para aceitar. Eles aparecem em Convites pendentes."),
+        h(DS.Alert, { tone: "danger", title: "1 convite não foi enviado" }, "joao.t@gmail.com já tem vínculo com outra construtora. Ele precisa ser removido de lá antes de aceitar um convite daqui."));
+      const fail = id === "V1d" ? h(DS.Alert, { tone: "danger", title: "Não foi possível enviar 2 convites" }, ERR_NET + " Os 1 convite que saiu aparece em Convites pendentes.") : null;
+      layer = h(DS.Sheet, { open: true, contained: true, onClose: to("P1"), title: sent ? "Convites enviados" : "Convidar pessoas", description: sent ? undefined : "Para a construtora, sem vincular a nenhuma obra.",
+        footer: sent ? sheetFoot(B({ onClick: to("P2") }, "Ver convites pendentes")) : sheetFoot(B({ iconStart: ic("mail", 20), disabled: id === "V1", onClick: to("V1c") }, id === "V1d" ? "Tentar de novo" : id === "V1b" ? "Enviar 3 convites" : "Enviar convites"), B({ variant: "outline", onClick: to("P1") }, "Cancelar")) },
+        sent ? result : h("div", { style: { display: "grid", gap: "var(--space-4)" } }, fail, form));
+    }
+
+    // Team of one obra (RF-128, RF-129, RF-138, RF-126, RF-137, RF-216)
+    else if (id.startsWith("O")) {
+      const canInvite = role !== "assistant" && id !== "O7";
+      const teamBody = grid(
+        sec("Equipe da obra",
+          h("div", { className: "cv-card" }, ...TEAM.map((p, i) => h("div", { className: "cv-row", key: p.email },
+            person(p.name),
+            h("div", { className: "cv-row__main" }, h("span", { className: "cv-row__name" }, p.name), h("span", { className: "cv-row__meta" }, p.email), roleBadge(p.role) && h("span", null, roleBadge(p.role))),
+            role === "assistant" || id === "O7" ? null : h("div", { className: "cv-row__acts" }, menuBtn("Ações de " + p.name)))),
+            id === "O9" ? h("div", { className: "cv-row", style: { gridTemplateColumns: "auto minmax(0,1fr)" } },
+              h("span", { style: { display: "grid", placeItems: "center", width: 40, height: 40, borderRadius: 999, background: "var(--muted)", color: "var(--muted-foreground)" } }, ic("mail", 20)),
+              h("div", { className: "cv-row__main" }, h("span", { className: "cv-row__name" }, "marina.alves@construtoraatlas.com.br"), h("span", { className: "cv-row__meta" }, "Assistente de obra · convite enviado, expira em 7 dias"))) : null)),
+        role === "assistant" ? muted("Só o gerente de obra e o admin adicionam pessoas a esta obra.") : null,
+        id === "O7" ? h("div", { className: "cv-lock" }, ic("lock", 16), "A obra foi entregue: a equipe não pode mais ser alterada.") : null);
+      const obraShell = (b) => shell({ back: "Configuração da obra", backTo: to("O1"), title: OBRA, meta: id === "O7" ? h(DS.Badge, { tone: "success", icon: ic("circle-check", 14) }, "Entregue") : h(DS.Badge, { tone: "primary", dot: true }, "Em andamento"), actions: canInvite ? B({ iconStart: ic("plus", 20), onClick: to("O2") }, "Adicionar pessoa") : null, body: b || teamBody });
+      view = obraShell();
+      const pickRow = (p, sel) => h("button", { type: "button", className: "cv-pick", "aria-pressed": !!sel, key: p.email, onClick: to("O3") }, person(p.name), h("span", { style: { display: "grid", minWidth: 0 } }, h("span", { style: { fontWeight: 500 } }, p.name), h("span", { style: { fontSize: "var(--text-sm)", color: "var(--muted-foreground)", overflowWrap: "anywhere" } }, p.email)), sel ? ic("circle-check", 22) : h("span"));
+      const free = [PEOPLE[3], PEOPLE[4]];
+      if (id === "O2" || id === "O3") {
+        const sel = id === "O3";
+        layer = h(DS.Sheet, { open: true, contained: true, onClose: to("O1"), title: "Adicionar pessoa a " + OBRA, description: "Quem já está na " + ORG + ".",
+          footer: sheetFoot(B({ disabled: !sel, onClick: to("O9") }, sel ? "Adicionar como gerente de obra" : "Adicionar à obra"), B({ variant: "outline", onClick: to("O1") }, "Cancelar")) },
+          h("div", { style: { display: "grid", gap: "var(--space-4)" } },
+            h(DS.SearchInput, { value: "", placeholder: "Buscar pelo nome ou e-mail", "aria-label": "Buscar pessoa", onChange: () => {}, onClear: () => {} }),
+            h("div", { className: "cv-card" },
+              h("div", { className: "cv-group" }, ROLE_PL.manager), pickRow(PEOPLE[4], false),
+              h("div", { className: "cv-group" }, ROLE_PL.assistant), pickRow(PEOPLE[3], sel)),
+            sel ? h("div", { style: { display: "grid", gap: "var(--space-2)" } }, h("span", { style: { fontSize: "var(--text-sm)", fontWeight: 500 } }, "Papel nesta obra"), roleSeg("manager"),
+              h(DS.Alert, { tone: "info", title: "Papel diferente do padrão" }, "Gui Lima está cadastrado como assistente de obra. Confirmar como gerente de obra em " + OBRA + "?")) : null,
+            h("button", { type: "button", onClick: to("O4"), style: { justifySelf: "start", display: "inline-flex", alignItems: "center", gap: 8, minHeight: "var(--tap-min)", padding: 0, background: "none", border: 0, color: "var(--primary)", font: "inherit", fontWeight: 500, cursor: "pointer" } }, ic("mail", 20), "Não está na lista? Convidar por e-mail")));
+      } else if (id === "O4" || id === "O4b" || id === "O5") {
+        const mgr = id === "O5";
+        const other = id === "O4b";
+        layer = h(DS.Sheet, { open: true, contained: true, onClose: to("O1"), title: "Convidar por e-mail", description: "A pessoa entra na " + ORG + " e em " + OBRA + " com o papel escolhido.",
+          footer: sheetFoot(B({ iconStart: ic("mail", 20), disabled: other, onClick: to("O9") }, "Enviar convite"), B({ variant: "outline", onClick: to("O2") }, "Voltar")) },
+          h("div", { style: { display: "grid", gap: "var(--space-4)" } },
+            h(DS.Field, { label: "E-mail", htmlFor: "o-email", error: other ? "joao.t@gmail.com já tem vínculo com outra construtora e não pode ser convidado." : undefined },
+              h(DS.Input, { id: "o-email", defaultValue: other ? "joao.t@gmail.com" : "marina.alves@construtoraatlas.com.br", invalid: other, autoComplete: "off", inputMode: "email" })),
+            h("div", { style: { display: "grid", gap: "var(--space-2)" } }, h("span", { style: { fontSize: "var(--text-sm)", fontWeight: 500 } }, "Papel nesta obra"), roleSeg("assistant", mgr ? ["assistant"] : undefined),
+              mgr ? muted("Gerente de obra convida só assistentes. Para convidar um gerente, fale com o admin da construtora.") : null),
+            muted("O convite vale por 7 dias e só pode ser usado uma vez.")));
+        
+      } else if (id === "O8" || id === "O8b" || id === "O8c") {
+        if (id === "O8") layer = h("div", { style: { position: "absolute", inset: 0 } }, h("div", { className: "bp-sheet__scrim", style: { position: "absolute", inset: 0 } }),
+          h("div", { role: "menu", "aria-label": "Ações de Paula Rocha", style: { position: "absolute", left: desk ? "auto" : 16, right: 16, top: desk ? 330 : 380, width: desk ? 300 : "auto", padding: 4, borderRadius: "var(--radius-lg)", background: "var(--popover)", boxShadow: "var(--ring-hairline),var(--shadow-md)", display: "grid" } },
+            h(DS.DropdownMenuLabel, null, "Paula Rocha"),
+            h(DS.DropdownMenuItem, { icon: ic("sliders-horizontal", 18) }, "Alterar o papel nesta obra"),
+            h(DS.DropdownMenuSeparator, null),
+            h(DS.DropdownMenuItem, { icon: ic("log-out", 18), destructive: true }, "Remover da obra")));
+        if (id === "O8b") layer = dialog({ title: "Remover Paula Rocha de " + OBRA + "?", actionLabel: "Remover da obra", actionVariant: "destructive", back: "O1" }, text("Ela perde o acesso a esta obra e continua na " + ORG + ". Pins e fotos que criou ficam na obra."));
+        if (id === "O8c") { view = shell({ back: "Obras", title: OBRA, meta: h(DS.Badge, { tone: "primary", dot: true }, "Em andamento"), actions: B({ variant: "outline", iconStart: ic("log-out", 20) }, "Sair da obra"), body: teamBody });
+          layer = dialog({ title: "Sair de " + OBRA + "?", actionLabel: "Sair da obra", actionVariant: "destructive", back: "O1" }, text("Você deixa de ver esta obra. Para voltar, o gerente de obra ou o admin precisa convidar você de novo.")); }
+      } else if (id === "O9") {
+        layer = h(DS.Toaster, { contained: true, position: desk ? "bottom-right" : "bottom-center", offset: 16 }, h(DS.Toast, { tone: "success" }, "Convite enviado a marina.alves@construtoraatlas.com.br."));
+      }
+    }
+
+    // Email (RF-133, ADR 0042). Sent through Resend.
+    else if (id === "E1" || id === "E2") {
+      const withObra = id === "E2";
+      view = h("div", { className: "cv-mail", style: { minHeight: "100%", boxSizing: "border-box" } },
+        h("div", { className: "cv-mail__head" },
+          h("span", null, h("b", null, "De: "), "BluPrint <convites@bluprint.app>"), h("span", null, h("b", null, "Para: "), withObra ? "marina.alves@construtoraatlas.com.br" : "tiago.pires@construtoraatlas.com.br"),
+          h("span", null, h("b", null, "Assunto: "), "Carla Mendes convidou você para a " + ORG + " no BluPrint")),
+        h("div", { className: "cv-mail__card" },
+          h(DS.Logo, { wordmark: true, tone: "gradient", size: 28 }),
+          h("h1", { style: { margin: 0, fontSize: 22, lineHeight: 1.25 } }, "Carla Mendes convidou você para a " + ORG),
+          h("p", { style: { margin: 0, fontSize: 16, lineHeight: 1.5 } }, withObra ? "Você entra como assistente de obra em " + OBRA + ". Aí você marca pendências em pins sobre a planta, direto do celular." : "Você entra como gerente de obra. O admin vincula você às obras depois."),
+          h("a", { className: "cv-mail__btn", href: "#", onClick: to(withObra ? "A1" : "A1") }, "Aceitar convite"),
+          h("hr", { className: "cv-mail__hr" }),
+          h("p", { className: "cv-mail__small", style: { margin: 0 } }, "O link vale por 7 dias e só pode ser usado uma vez. Se o botão não abrir, copie este endereço no navegador: https://app.bluprint.app/signup?convite=…"),
+          h("p", { className: "cv-mail__small", style: { margin: 0 } }, "Você não esperava este convite? Ignore este e-mail: sem aceitar, nada é criado em seu nome.")));
+    }
+
+    // Accepting (RF-130, RF-131, RF-132, RF-133, RF-139)
+    else if (id.startsWith("A")) {
+      const inviteAlert = (obra) => h(DS.Alert, { tone: "info", title: "Você foi convidado" }, "Carla Mendes, da " + ORG + ", convidou você como assistente de obra" + (obra ? " em " + OBRA + "." : "."));
+      const termsLabel = h("span", null, "Li e aceito os ", h("a", { href: "#", onClick: to("A1c"), style: { color: "var(--primary)" } }, "termos de uso e a política de privacidade"));
+      const signupForm = (err) => h("div", { style: { display: "grid", gap: "var(--space-4)" } },
+        inviteAlert(true),
+        h(DS.Field, { label: "E-mail", htmlFor: "a-email", hint: "O convite foi enviado para este e-mail." }, h(DS.Input, { id: "a-email", defaultValue: "marina.alves@construtoraatlas.com.br", readOnly: true, affix: ic("lock", 16), "aria-readonly": true })),
+        h(DS.Field, { label: "Nome completo", htmlFor: "a-name", error: err ? "Informe seu nome completo." : undefined }, h(DS.Input, { id: "a-name", defaultValue: err ? "" : "Marina Alves", invalid: !!err, autoComplete: "name" })),
+        h(DS.Field, { label: "Senha", htmlFor: "a-pass", error: err ? "A senha precisa de pelo menos 8 caracteres." : undefined, hint: err ? undefined : "Mínimo de 8 caracteres." }, h(DS.Input, { id: "a-pass", type: "password", defaultValue: err ? "abc" : "", invalid: !!err })),
+        h(DS.Checkbox, { label: termsLabel, defaultChecked: !err }),
+        B({ size: "lg", block: true, onClick: to("A2") }, "Criar conta"));
+      const bareShell = (body) => shell({ bare: true, narrow: true, body });
+      const msg = (icon, title, body, action) => bareShell(h("div", { style: { display: "grid", gap: "var(--space-4)", justifyItems: "start" } },
+        h("span", { style: { color: "var(--muted-foreground)" } }, ic(icon, 32)),
+        h("h1", { style: { margin: 0, fontSize: "var(--text-2xl)", fontWeight: 600, lineHeight: "var(--leading-tight)" } }, title), text(body), action));
+      if (id === "A1" || id === "A1b") view = bareShell(grid(h("h1", { style: { margin: 0, fontSize: "var(--text-2xl)", fontWeight: 600 } }, "Criar conta"), signupForm(id === "A1b")));
+      else if (id === "A1c" || id === "A2") {
+        view = bareShell(grid(h("h1", { style: { margin: 0, fontSize: "var(--text-2xl)", fontWeight: 600 } }, "Criar conta"), signupForm(false)));
+        if (id === "A1c") layer = h(DS.Sheet, { open: true, contained: true, onClose: to("A1"), title: "Termos de uso e política de privacidade", description: "Texto e versão definidos no ticket de termos.",
+          footer: sheetFoot(B({ onClick: to("A1") }, "Voltar ao cadastro")) }, h("div", { style: { display: "grid", gap: "var(--space-3)" } }, text("O texto dos termos e da política aparece aqui, com a versão que a pessoa aceita."), muted("Pendente: o que a LGPD exige registrar, por quanto tempo e quem aprova o texto (ticket de termos de uso).")));
+        else layer = dialog({ title: "Aceitar o convite?", actionLabel: "Aceitar convite", actionIcon: ic("check", 18), back: "A1" },
+          h("div", { style: { display: "grid", gap: "var(--space-3)" } }, h("div", { className: "cv-kv" }, h("span", { className: "cv-kv__k" }, "Construtora"), h("span", null, ORG)),
+            h("div", { className: "cv-kv" }, h("span", { className: "cv-kv__k" }, "Obra"), h("span", null, OBRA)),
+            h("div", { className: "cv-kv" }, h("span", { className: "cv-kv__k" }, "Papel"), h("span", null, "Assistente de obra")),
+            muted("Convidado por Carla Mendes. Sua conta já está criada: recusar não a apaga.")));
+        
+      } else if (id === "A3" || id === "A3b" || id === "A4") {
+        const accepted = id === "A4";
+        view = shell({ title: "Suas obras", meta: h("span", null, accepted ? "2 obras" : "1 obra · 1 convite pendente"), body: grid(
+          accepted ? null : h("section", { style: { display: "grid", gap: "var(--space-3)" } }, h("h2", { style: { margin: 0, fontSize: "var(--text-lg)", fontWeight: 600 } }, "Convites pendentes"),
+            h("div", { className: "cv-card", style: { padding: "var(--space-4)", display: "grid", gap: "var(--space-3)" } },
+              h("div", { className: "cv-kv" }, h("span", { style: { fontWeight: 600 } }, OBRA), h("span", { className: "cv-kv__k" }, "Carla Mendes, " + ORG + " · assistente de obra · expira em 5 dias")),
+              h("div", { className: "cv-btnrow" }, B({ iconStart: ic("check", 20), onClick: to("A4") }, "Aceitar"), B({ variant: "outline", onClick: to("A3b") }, "Recusar")))),
+          h("div", { className: "cv-card" },
+            accepted ? h("div", { className: "cv-row", style: { gridTemplateColumns: "minmax(0,1fr) auto" } }, h("div", { className: "cv-row__main" }, h("span", { className: "cv-row__name" }, OBRA), h("span", { className: "cv-row__meta" }, "Assistente de obra · 4 pendências abertas")), h(DS.Badge, { tone: "primary", dot: true }, "Em andamento")) : null,
+            h("div", { className: "cv-row", style: { gridTemplateColumns: "minmax(0,1fr) auto" } }, h("div", { className: "cv-row__main" }, h("span", { className: "cv-row__name" }, "Torre Verde"), h("span", { className: "cv-row__meta" }, "Assistente de obra · 2 pendências abertas")), h(DS.Badge, { tone: "primary", dot: true }, "Em andamento")))) });
+        if (id === "A3b") layer = dialog({ title: "Recusar o convite para " + OBRA + "?", actionLabel: "Recusar convite", actionVariant: "destructive", back: "A3" }, text("O link do e-mail deixa de funcionar. Para entrar, o admin precisa convidar você de novo."));
+        if (accepted) layer = h(DS.Toaster, { contained: true, position: desk ? "bottom-right" : "bottom-center", offset: 16 }, h(DS.Toast, { tone: "success" }, "Você entrou em " + OBRA + " como assistente de obra."));
+      } else if (id === "A5") view = msg("circle-alert", "Este convite expirou", "Convites valem por 7 dias. Peça a quem convidou você que envie outro.", B({ variant: "outline", onClick: to("A1") }, "Ir para o login"));
+      else if (id === "A6") view = msg("circle-check", "Este convite já foi usado", "Cada link serve uma vez só. Se você já criou a conta, entre com ela.", B({ onClick: to("A1") }, "Entrar"));
+      else if (id === "A7") view = msg("circle-help", "Este link de convite não vale", "Confira se copiou o endereço inteiro do e-mail. Se continuar assim, peça um novo convite.", B({ variant: "outline", onClick: to("A1") }, "Ir para o login"));
+      else if (id === "A8") { view = msg("building-2", "Seu e-mail já faz parte de outra construtora", "Para entrar na " + ORG + ", a construtora atual precisa remover você antes. Depois você aceita este convite com a mesma conta.", B({ variant: "outline", onClick: to("A3") }, "Voltar às minhas obras")); }
+      else if (id === "A9") view = msg("lock", OBRA + " foi entregue", "Uma obra entregue não recebe mais pessoas. Fale com o admin da " + ORG + " se o convite era para outra obra.", B({ variant: "outline", onClick: to("A1") }, "Ir para o login"));
+    }
+
+    const dark = this.isDark();
+    return {
+      themeClass: (dark ? "dark" : "") + (desk ? " cv-desk" : " cv-m"),
+      rootH: this.props.framed ? "100%" : "100dvh",
+      rootRef: this.rootRef,
+      view, layer,
+    };
+  }
+}
+</script>
+</body>
+</html>
