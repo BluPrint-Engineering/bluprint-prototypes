@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+
+<link rel="stylesheet" href="styles.css">
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+</head>
+<body>
+<x-dc>
+<helmet>
+  <style>
+    html,body{margin:0;height:100%}
+    a{color:var(--primary)}
+    .es-back{display:inline-flex;align-items:center;gap:var(--space-1);min-height:var(--tap-min);padding-right:var(--space-2);margin-left:-6px;font-size:var(--text-sm);font-weight:500;color:var(--muted-foreground);text-decoration:none;background:none;border:0;cursor:pointer;font-family:inherit}
+    .es-back:hover{color:var(--foreground)}
+    .es-row{display:flex;align-items:center;gap:var(--space-3);min-height:56px;padding:0 var(--space-3) 0 var(--space-4);border-top:1px solid var(--border)}
+    .es-row:first-child{border-top:0}
+    .es-row__link{flex:1;min-width:0;display:flex;align-items:center;gap:var(--space-3);padding:var(--space-2) 0;text-align:left;background:none;border:0;color:inherit;font:inherit;cursor:pointer}
+    .es-row__text{display:grid;gap:2px;min-width:0}
+    .es-row__name{font-size:var(--text-base);font-weight:500;overflow-wrap:anywhere}
+    .es-row__meta{font-size:var(--text-sm);color:var(--muted-foreground);overflow-wrap:anywhere}
+    .es-row--on{background:var(--accent)}
+    .es-row--on .es-row__meta{color:var(--accent-foreground)}
+    .es-select{height:var(--tap-min);border-radius:var(--radius-lg);border:1px solid var(--input);background:var(--background);color:var(--foreground);font:inherit;font-size:var(--text-base);padding:0 var(--space-3);min-width:0;width:100%}
+    .es-radio{display:grid;grid-template-columns:20px minmax(0,1fr);gap:var(--space-3);align-items:center;min-height:52px;padding:0 var(--space-4);border-top:1px solid var(--border);cursor:pointer}
+    .es-radio:first-child{border-top:0}
+    .es-radio input{width:20px;height:20px;margin:0;accent-color:var(--primary)}
+    .no-toggle{display:inline-flex;align-items:center;gap:var(--space-2);min-height:var(--tap-min);padding:0 var(--space-4);border-radius:999px;border:1px solid var(--input);background:var(--background);color:var(--foreground);font:inherit;font-size:var(--text-sm);font-weight:500;cursor:pointer;white-space:nowrap;flex:none}
+    .no-toggle:hover{background:var(--muted)}
+    .no-toggle[aria-pressed="true"]{background:var(--accent);color:var(--accent-foreground);border-color:var(--primary)}
+    .no-toggle--add{border-style:dashed;color:var(--muted-foreground)}
+    .no-toggle:focus-visible,.pp-cell:focus-visible,.pp-fin:focus-visible,.pp-page:focus-visible,.pp-pin:focus-visible{outline:none;box-shadow:var(--shadow-focus)}
+    .no-kv{display:grid;grid-template-columns:110px minmax(0,1fr);gap:var(--space-3);padding:var(--space-3) 0;border-top:1px solid var(--border);font-size:var(--text-base)}
+    .no-kv:first-child{border-top:0}
+    .no-kv__k{font-size:var(--text-sm);color:var(--muted-foreground);padding-top:2px}
+    .no-note{display:flex;align-items:center;gap:var(--space-2);min-height:var(--tap-min);padding:var(--space-2) var(--space-2) var(--space-2) var(--space-3);border-radius:var(--radius-lg);background:var(--muted);font-size:var(--text-sm);color:var(--muted-foreground)}
+    .no-m .bp-alert-dialog-root{justify-content:flex-end;align-items:stretch;padding:0}
+    .no-m .bp-alert-dialog{width:auto;max-width:none;gap:var(--space-4);padding:var(--space-5) var(--page-pad) calc(var(--space-4) + env(safe-area-inset-bottom));border-radius:var(--radius-xl) var(--radius-xl) 0 0}
+    .no-m .bp-alert-dialog__footer{flex-direction:column-reverse;justify-content:flex-start}
+    .no-m .bp-alert-dialog__footer .bp-btn{width:100%;height:var(--control-h-lg)}
+    .pp-dot{display:inline-block;width:10px;height:10px;border-radius:999px;flex:none}
+    .pp-chips{display:flex;gap:var(--space-2);overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--page-pad) * -1);padding:2px var(--page-pad)}
+    .pp-chips::-webkit-scrollbar{display:none}
+    .pp-d .pp-chips{margin-inline:0;padding:2px 0}
+    .pp-count{font-size:var(--text-sm);color:var(--muted-foreground);font-variant-numeric:tabular-nums}
+    .no-toggle[aria-pressed="true"] .pp-count{color:var(--accent-foreground)}
+    .pp-card{background:var(--card);border-radius:var(--radius-xl);box-shadow:var(--ring-hairline);overflow:hidden}
+    .pp-viewbox{position:relative;border-radius:var(--radius-xl);box-shadow:var(--ring-hairline);overflow:hidden;background:var(--field-surface)}
+    .pp-bleed{margin-inline:calc(var(--page-pad) * -1);border-radius:0;box-shadow:0 -1px 0 var(--border),0 1px 0 var(--border)}
+    .pp-pill{position:absolute;left:var(--space-3);top:var(--space-3);z-index:4;display:flex;align-items:center;gap:var(--space-2);max-width:calc(100% - 88px);min-height:36px;padding:0 var(--space-3);border-radius:999px;background:var(--card);box-shadow:var(--ring-hairline),var(--shadow-sm);font-size:var(--text-sm);font-weight:500;pointer-events:none;box-sizing:border-box}
+    .pp-pill__t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .pp-pill--act{background:var(--primary);color:var(--primary-foreground);box-shadow:var(--shadow-sm)}
+    .pp-fab{position:absolute;right:var(--space-2);top:var(--space-2);z-index:4;border-radius:999px;background:var(--card);box-shadow:var(--ring-hairline),var(--shadow-sm)}
+    .pp-pins{display:grid;gap:var(--space-2)}
+    .pp-pincard{position:relative;display:grid;gap:var(--space-2);padding:var(--space-4) var(--space-4) var(--space-3);background:var(--card);border-radius:var(--radius-xl);box-shadow:var(--ring-hairline)}
+    .pp-pincard:hover{box-shadow:var(--ring-hairline),var(--shadow-sm)}
+    .pp-pincard__main{display:grid;grid-template-columns:28px minmax(0,1fr);gap:var(--space-3);align-items:start;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;outline:none}
+    .pp-pincard__main::after{content:"";position:absolute;inset:0;border-radius:inherit}
+    .pp-pincard__main:focus-visible::after{box-shadow:var(--shadow-focus)}
+    .pp-pincard__title{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:var(--text-base);font-weight:500;line-height:var(--leading-snug)}
+    .pp-ptitle{margin:0;font-size:var(--text-lg);font-weight:500;line-height:var(--leading-snug);overflow-wrap:anywhere}
+    .pp-pdesc{margin:0;color:var(--foreground);line-height:var(--leading-normal,1.5);white-space:pre-wrap;overflow-wrap:anywhere}
+    .pp-pincard__meta{display:block;margin-top:2px;font-size:var(--text-sm);color:var(--muted-foreground)}
+    .pp-pincard__foot{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);padding-left:40px;min-height:var(--tap-min)}
+    .pp-pincard__info{display:inline-flex;align-items:center;gap:6px;font-size:var(--text-sm);color:var(--muted-foreground);font-variant-numeric:tabular-nums}
+    .pp-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-3)}
+    .pp-stat{display:grid;gap:var(--space-1);padding:var(--space-4);background:var(--card);border-radius:var(--radius-xl);box-shadow:var(--ring-hairline)}
+    .pp-stat__k{display:flex;align-items:center;gap:var(--space-2);font-size:var(--text-sm);font-weight:500}
+    .pp-stat__n{font-size:var(--text-3xl);font-weight:600;letter-spacing:var(--tracking-tight);line-height:1.1;font-variant-numeric:tabular-nums}
+    .pp-rooms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-2)}
+    .pp-room{display:flex;align-items:center;min-height:var(--tap-min);padding:0 var(--space-3);border-radius:var(--radius-lg);background:var(--muted);font-size:var(--text-sm)}
+    .pp-help{display:grid;place-items:center;width:44px;height:44px;margin:-10px -8px -10px -6px;padding:0;border:0;background:none;border-radius:999px;color:var(--muted-foreground);cursor:pointer;flex:none;outline:none}
+    .pp-help>span{display:grid;place-items:center;width:28px;height:28px;border-radius:999px}
+    .pp-help:hover{color:var(--foreground)}
+    .pp-help:hover>span{background:var(--muted)}
+    .pp-help:focus-visible>span{box-shadow:var(--shadow-focus)}
+    .pp-help[aria-expanded="true"]{color:var(--primary)}
+    .pp-helpbox{display:grid;gap:var(--space-1);border-radius:var(--radius-lg);border:1px solid var(--border);background:var(--muted);padding:var(--space-3);font-size:var(--text-sm);text-wrap:pretty}
+    .pp-helpbox p{margin:0}
+    .pp-facts{list-style:none;margin:0;padding:0;display:grid;gap:var(--space-3)}
+    .pp-facts li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:var(--space-3);align-items:start;font-size:var(--text-base);line-height:var(--leading-normal);text-wrap:pretty}
+    .pp-facts li>svg{margin-top:2px;color:var(--muted-foreground)}
+    .pp-swap{display:grid;grid-template-columns:20px minmax(0,1fr);gap:var(--space-3);align-items:start;padding:var(--space-3);border-radius:var(--radius-lg);background:var(--muted);font-size:var(--text-sm)}
+    .pp-swap>svg{margin-top:1px;color:var(--muted-foreground)}
+    .pp-swap b{display:block;font-weight:500;font-size:var(--text-base)}
+    .pp-swap span{color:var(--muted-foreground)}
+    .pp-view{position:relative;overflow:hidden;background:var(--field-surface);touch-action:none;cursor:crosshair;user-select:none;-webkit-user-select:none}
+    .pp-view--zoomed{cursor:grab}
+    .pp-layer{position:absolute;left:0;top:0;transform-origin:0 0}
+    .pp-pin{position:absolute;width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer;border-radius:999px;pointer-events:none}
+    .pp-pin svg{position:absolute;overflow:visible;filter:drop-shadow(0 1px 1px rgb(8 24 48 / .25))}
+    .pp-zoom{position:absolute;right:var(--space-2);bottom:var(--space-2);display:flex;border-radius:var(--radius-lg);background:var(--card);box-shadow:var(--ring-hairline),var(--shadow-sm);overflow:hidden}
+    .pp-zoom button{display:grid;place-items:center;width:44px;height:44px;border:0;background:none;color:var(--foreground);cursor:pointer}
+    .pp-zoom button+button{border-left:1px solid var(--border)}
+    .pp-zoom button:hover{background:var(--muted)}
+    .pp-zoom button:disabled{color:var(--muted-foreground);opacity:.5;cursor:default;background:none}
+    .pp-h2{margin:0;font-size:var(--text-lg);font-weight:600;letter-spacing:var(--tracking-tight)}
+    .pp-label{font-size:var(--text-sm);font-weight:500}
+    .pp-photos{display:flex;gap:var(--space-2)}
+    .pp-photo{position:relative;width:76px;height:76px;border-radius:var(--radius-lg);flex:none;overflow:hidden}
+    .pp-photo--add{display:grid;place-items:center;align-content:center;gap:2px;border:1px dashed var(--input);background:var(--background);color:var(--muted-foreground);font:inherit;font-size:var(--text-sm);cursor:pointer}
+    .pp-photo--add:hover{background:var(--muted)}
+    .pp-photo__x{position:absolute;top:2px;right:2px;display:grid;place-items:center;width:28px;height:28px;border-radius:999px;border:0;background:rgb(8 24 48 / .6);color:#fff;cursor:pointer}
+    .pp-textarea{width:100%;min-height:88px;resize:vertical;box-sizing:border-box;padding:var(--space-3);border-radius:var(--radius-lg);border:1px solid var(--input);background:var(--background);color:var(--foreground);font:inherit;font-size:var(--text-base);line-height:var(--leading-normal)}
+    .pp-textarea:focus-visible{outline:none;border-color:var(--ring);box-shadow:var(--shadow-focus)}
+    .pp-textarea[aria-invalid="true"]{border-color:var(--destructive)}
+    .pp-steps{display:flex;gap:var(--space-1);list-style:none;margin:0;padding:0}
+    .pp-step{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;gap:6px;height:40px;padding:0 var(--space-2);border-radius:var(--radius-md);background:var(--muted);color:var(--muted-foreground);font-size:var(--text-sm);font-weight:600;white-space:nowrap}
+    .pp-step[data-s="done"]{background:var(--accent);color:var(--accent-foreground)}
+    .pp-step[data-s="cur"]{background:var(--primary);color:var(--primary-foreground)}
+    .pp-step__n{font-variant-numeric:tabular-nums;opacity:.8}
+    .pp-pages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-3)}
+    .pp-d .pp-pages{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .pp-page{position:relative;display:grid;gap:var(--space-2);padding:var(--space-2);border-radius:var(--radius-xl);border:0;background:var(--card);box-shadow:var(--ring-hairline);color:inherit;font:inherit;text-align:left;cursor:pointer}
+    .pp-page:hover{box-shadow:var(--ring-hairline),var(--shadow-sm)}
+    .pp-page[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--primary)}
+    .pp-page__thumb{display:block;border-radius:var(--radius-md);background:var(--field-surface);box-shadow:var(--ring-hairline);overflow:hidden}
+    .pp-page__name{font-size:var(--text-sm);font-weight:500;padding:0 var(--space-1)}
+    .pp-page__check{position:absolute;top:var(--space-3);right:var(--space-3);display:grid;place-items:center;width:24px;height:24px;border-radius:999px;background:var(--primary);color:var(--primary-foreground)}
+    .pp-cropv{position:relative;overflow:hidden;background:var(--muted);border-radius:var(--radius-xl);box-shadow:var(--ring-hairline);touch-action:none;user-select:none;-webkit-user-select:none}
+    .pp-cropv.pp-bleed{border-radius:0;box-shadow:0 -1px 0 var(--border),0 1px 0 var(--border)}
+    .pp-cropv--zoomed{cursor:grab}
+    .pp-tool{position:absolute;left:var(--space-2);bottom:var(--space-2);display:inline-flex;align-items:center;gap:var(--space-2);height:44px;padding:0 var(--space-4);border:0;border-radius:var(--radius-lg);background:var(--card);color:var(--foreground);box-shadow:var(--ring-hairline),var(--shadow-sm);font:inherit;font-size:var(--text-sm);font-weight:500;cursor:pointer}
+    .pp-tool:hover{background:var(--muted)}
+    .pp-tool:disabled{color:var(--muted-foreground);cursor:default;background:var(--card)}
+    .pp-tool:focus-visible{outline:none;box-shadow:var(--shadow-focus)}
+    .pp-cropv__page{position:absolute;background:#FFFFFF;box-shadow:var(--shadow-sm)}
+    .pp-crop__box{position:absolute;box-shadow:0 0 0 2px var(--primary),0 0 0 9999px var(--overlay);cursor:move}
+    .pp-crop__h{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;display:grid;place-items:center;cursor:nwse-resize}
+    .pp-crop__h[data-c="1"],.pp-crop__h[data-c="2"]{cursor:nesw-resize}
+    .pp-crop__h span{width:16px;height:16px;border-radius:4px;background:var(--background);box-shadow:0 0 0 2px var(--primary)}
+    .pp-fac{display:grid;gap:4px}
+    .pp-floor{display:grid;grid-template-columns:var(--fl) minmax(0,1fr);gap:4px;align-items:start}
+    .pp-floor--rows:not(:last-child){border-bottom:1px solid var(--border);padding-bottom:4px}
+    .pp-floor--head{border-bottom:1px solid var(--border);padding-bottom:6px;margin-bottom:2px}
+    .pp-floor__cells{display:grid;gap:4px;min-width:0}
+    .pp-cell{min-width:0;min-height:var(--tap-min);padding:2px;border:1px solid var(--input);border-radius:var(--radius-sm);background:var(--card);color:var(--foreground);font-family:var(--font-mono);font-size:var(--text-sm);cursor:pointer;overflow-wrap:anywhere}
+    .pp-d .pp-cell,.pp-d .pp-axis{min-height:32px}
+    .pp-fin{min-width:0;min-height:var(--tap-min);padding:2px;border:1px dashed var(--input);border-radius:var(--radius-sm);background:none;color:var(--muted-foreground);font-family:var(--font-mono);font-size:var(--text-sm);font-weight:600;cursor:pointer}
+    .pp-fin:hover{background:var(--muted);color:var(--foreground)}
+    .pp-fin[aria-pressed="true"]{border-style:solid;border-color:var(--primary);background:var(--accent);color:var(--accent-foreground)}
+    .pp-d .pp-fin{min-height:32px}
+    .pp-cell:hover{background:var(--muted)}
+    .pp-cell[aria-pressed="true"]{background:var(--accent);color:var(--accent-foreground);border-color:var(--primary);box-shadow:inset 0 0 0 1px var(--primary)}
+    .pp-axis{min-width:0;min-height:var(--tap-min);padding:0;border:0;border-radius:var(--radius-sm);background:none;color:var(--muted-foreground);font-family:var(--font-mono);font-size:var(--text-sm);font-weight:600;cursor:pointer}
+    .pp-axis:hover{background:var(--muted);color:var(--foreground)}
+    .pp-axis:disabled{cursor:default;background:none;color:var(--muted-foreground)}
+    .pp-file{display:flex;align-items:center;gap:var(--space-2);min-width:0}
+  </style>
+</helmet>
+<div ref="{{ rootRef }}" class="{{ themeClass }}" style="position:relative; display:flex; flex-direction:column; height:{{ rootH }}; overflow:hidden; background:var(--background); color:var(--foreground); font-family:var(--font-sans)">
+  <div ref="{{ scrollRef }}" style="flex:1; min-height:0; display:flex; flex-direction:column; overflow-y:auto; overflow-x:hidden; scrollbar-width:{{ scrollbarWidth }}">
+
+    <header style="position:relative; z-index:30; background:var(--background); border-bottom:1px solid var(--border); padding-top:env(safe-area-inset-top)">
+      <div style="max-width:var(--content-max-wide); margin:0 auto; height:{{ headerH }}; padding:0 {{ pad }}; display:flex; align-items:center; justify-content:space-between; gap:var(--space-3)">
+        <a href="#" onClick="{{ noop }}" aria-label="BluPrint, obras" style="display:flex; align-items:center; min-height:var(--tap-min)">
+          <x-import component-from-global-scope="BluPrintDesignSystem_d4fa62.Logo" wordmark="{{ true }}" tone="{{ logoTone }}" size="{{ logoSize }}" hint-size="102px,28px"></x-import>
+        </a>
+        <x-import component-from-global-scope="BluPrintDesignSystem_d4fa62.DropdownMenu" trigger="{{ menuTrigger }}" open="{{ accountOpen }}" onOpenChange="{{ onMenuOpenChange }}" align="end" width="{{ 312 }}" label="Conta" hint-size="44px,44px">
+          <x-import component-from-global-scope="BluPrintDesignSystem_d4fa62.DropdownMenuLabel" hint-size="100%,64px">
+            <div style="display:flex; align-items:center; gap:var(--space-3); padding-block:var(--space-1)">
+              <x-import component-from-global-scope="BluPrintDesignSystem_d4fa62.Avatar" name="{{ user.name }}" size="lg" hint-size="48px,48px"></x-import>
+              <div style="display:grid; gap:2px; min-width:0">
+                <span style="font-size:var(--text-base); font-weight:600; line-height:var(--leading-snug)">{{ user.name }}</span>
+                <span style="font-size:var(--text-sm); color:var(--muted-foreground); overflow:hidden; text-overflow:ellipsis; white-space:nowrap">{{ user.email }}</span>
+              </div>
+            </div>
+          </x-import>
+          <x-import component-from-global-scope="BluPrintDesignSystem_d4fa62.DropdownMenuSeparator" hint-size="100%,9px"></x-import>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:var(--space-3); min-height:var(--tap-min); padding-left:var(--space-3)">
+            <span>Tema</span>
+            <x-import component-from-global-scope="BluPrintDesignSystem_d4fa62.SegmentedControl" size="sm" label="Tema" options="{{ themeOptions }}" value="{{ themeValue }}" onChange="{{ onTheme }}" hint-size="90px,36px"></x-import>
+          </div>
+          <x-import component-from-global-scope="BluPrintDesignSystem_d4fa62.DropdownMenuSeparator" hint-size="100%,9px"></x-import>
+          <x-import component-from-global-scope="BluPrintDesignSystem_d4fa62.DropdownMenuItem" icon="{{ logoutIcon }}" onSelect="{{ noop }}" hint-size="100%,44px">Sair</x-import>
+        </x-import>
+      </div>
+    </header>
+
+    <div style="border-bottom:1px solid var(--border)">
+      <div style="max-width:var(--content-max-wide); margin:0 auto; padding:{{ bandPad }}; display:grid; gap:var(--space-2)">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:var(--space-3); min-height:var(--tap-min)">
+          <button type="button" class="es-back" onClick="{{ goBack }}">
+            <x-import component-from-global-scope="BluPrintDesignSystem_d4fa62.Icon" name="chevron-left" size="{{ 20 }}" hint-size="20px,20px"></x-import>{{ backLabel }}
+          </button>
+          <sc-if value="{{ mobileAction }}" hint-placeholder-val="{{ false }}">
+            <div>{{ mobileAction }}</div>
+          </sc-if>
+        </div>
+        <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:var(--space-4); flex-wrap:wrap">
+          <div style="display:grid; gap:var(--space-2); min-width:0; flex:1 1 18rem">
+            <h1 style="margin:0; font-size:{{ titleSize }}; font-weight:600; letter-spacing:var(--tracking-tight); line-height:var(--leading-tight); text-wrap:balance; overflow-wrap:anywhere; font-family:{{ titleFont }}">{{ title }}</h1>
+            <div style="display:flex; align-items:center; gap:var(--space-3); flex-wrap:wrap; font-size:var(--text-sm); color:var(--muted-foreground)">{{ meta }}</div>
+          </div>
+          <sc-if value="{{ deskActions }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex; gap:var(--space-2); align-items:center">{{ deskActions }}</div>
+          </sc-if>
+        </div>
+      </div>
+    </div>
+
+    <main style="width:100%; box-sizing:border-box; max-width:{{ mainMax }}; margin:0 auto; padding:{{ mainPad }}; display:grid; gap:{{ mainGap }}">
+      {{ body }}
+    </main>
+    <sc-if value="{{ bottomBar }}" hint-placeholder-val="{{ false }}">
+      <div style="position:sticky; bottom:0; z-index:20; margin-top:auto; background:var(--background); border-top:1px solid var(--border); padding:var(--space-3) var(--page-pad) calc(var(--space-3) + env(safe-area-inset-bottom))">{{ bottomBar }}</div>
+    </sc-if>
+  </div>
+
+  <sc-if value="{{ sheet }}" hint-placeholder-val="{{ false }}">
+    <div>{{ sheet }}</div>
+  </sc-if>
+  <sc-if value="{{ dialogOpen }}" hint-placeholder-val="{{ false }}">
+    <div class="bp-alert-dialog-root bp-alert-dialog-root--contained">
+      <div class="bp-alert-dialog__scrim" onClick="{{ closeDialog }}"></div>
+      <div role="{{ dialogRole }}" aria-modal="true" aria-label="{{ dialogTitle }}" class="bp-alert-dialog" style="max-width:{{ dialogMax }}">
+        <h2 class="bp-alert-dialog__title">{{ dialogTitle }}</h2>
+        <div class="bp-alert-dialog__body">{{ dialogBody }}</div>
+        <footer class="bp-alert-dialog__footer">{{ dialogFooter }}</footer>
+      </div>
+    </div>
+  </sc-if>
+  <sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}">
+    <x-import component-from-global-scope="BluPrintDesignSystem_d4fa62.Toaster" contained="{{ true }}" position="{{ toastPos }}" offset="{{ toastOffset }}" hint-size="0px,0px">
+      <x-import component-from-global-scope="BluPrintDesignSystem_d4fa62.Toast" tone="{{ toastTone }}" action="{{ toastAction }}" onDismiss="{{ dismissToast }}" hint-size="100%,64px">{{ toast }}</x-import>
+    </x-import>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;theme&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;light&quot;, &quot;dark&quot;], &quot;default&quot;: &quot;light&quot;, &quot;tsType&quot;: &quot;&#x27;light&#x27;|&#x27;dark&#x27;&quot;, &quot;section&quot;: &quot;Demo&quot;}, &quot;viewport&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;auto&quot;, &quot;mobile&quot;, &quot;desktop&quot;], &quot;default&quot;: &quot;auto&quot;, &quot;tsType&quot;: &quot;&#x27;auto&#x27;|&#x27;mobile&#x27;|&#x27;desktop&#x27;&quot;, &quot;section&quot;: &quot;Demo&quot;}, &quot;role&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;manager&quot;, &quot;assistant&quot;], &quot;default&quot;: &quot;manager&quot;, &quot;tsType&quot;: &quot;&#x27;manager&#x27;|&#x27;assistant&#x27;&quot;, &quot;section&quot;: &quot;Demo&quot;}, &quot;screen&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;planta&quot;, &quot;subir&quot;, &quot;empresas&quot;], &quot;default&quot;: &quot;planta&quot;, &quot;tsType&quot;: &quot;&#x27;planta&#x27;|&#x27;subir&#x27;|&#x27;empresas&#x27;&quot;, &quot;section&quot;: &quot;Demo&quot;}, &quot;state&quot;: {&quot;editor&quot;: &quot;string&quot;, &quot;default&quot;: &quot;live&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Demo&quot;}, &quot;framed&quot;: {&quot;editor&quot;: null, &quot;default&quot;: false, &quot;tsType&quot;: &quot;boolean&quot;}}">
+const USER = { name: "Rafael Souza", email: "rafael.souza@construtoraatlas.com.br" };
+const OBRA = "Residencial Aurora";
+const PIN_D = "M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0";
+const DISC = {
+  hid: { name: "Hidráulica", color: "var(--discipline-plumbing)" },
+  ele: { name: "Elétrica", color: "var(--discipline-electrical)" },
+};
+const DISC_KEYS = ["hid", "ele"];
+const GERAL_DOT = "var(--muted-foreground)";
+const PLAN_W = 400, PLAN_H = 300;
+const ROOMS = [
+  { name: "Quarto", label: "QUARTO", x: 10, y: 10, w: 120, h: 110 },
+  { name: "Banheiro social", label: "BANHO", x: 130, y: 10, w: 70, h: 110 },
+  { name: "Suíte", label: "SUÍTE", x: 200, y: 10, w: 130, h: 110 },
+  { name: "Banheiro da suíte", label: "BANHO", x: 330, y: 10, w: 60, h: 110 },
+  { name: "Sala", label: "SALA", x: 10, y: 120, w: 220, h: 170 },
+  { name: "Cozinha", label: "COZINHA", x: 230, y: 120, w: 100, h: 90 },
+  { name: "Área de serviço", label: "A.S.", x: 330, y: 120, w: 60, h: 90 },
+  { name: "Sacada", label: "SACADA", x: 230, y: 210, w: 160, h: 80 },
+];
+const TITLE_MAX = 60;
+const ROOM_NAMES = ROOMS.map(r => r.name);
+const roomAt = (x, y) => (ROOMS.find(r => x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h) || ROOMS[4]).name;
+const P = (n, plan, disc, room, text, co, x, y, extra) => Object.assign({ n, plan, disc, room, text, desc: null, co, fx: x / PLAN_W, fy: y / PLAN_H, done: false, photos: 0, comments: [], by: "other" }, extra || {});
+const PINS0 = [
+  P(1, "geral", "hid", "Banheiro social", "Registro do chuveiro pingando", "wack", 165, 62, { desc: "Pinga mesmo com o registro fechado. Trocar o reparo antes do revestimento.", photos: 2, comments: [{ who: "Paula Rocha", text: "A Wack vem na quinta." }] }),
+  P(2, "geral", "ele", "Sala", "Tomada sem espelho", "luz", 58, 250),
+  P(3, "geral", "ele", "Quarto", "Interruptor invertido", "luz", 96, 42, { done: true }),
+  P(4, "geral", "hid", "Cozinha", "Ralo sem caimento", null, 282, 182, { photos: 1, by: "me" }),
+  P(8, "geral", "ele", "Sala", "Ponto de luz sem fiação", "luz", 71, 241, { by: "me" }),
+  P(5, "hid", "hid", "Banheiro da suíte", "Ponto de água fora de prumo", "wack", 360, 70, { desc: "Uns 2 cm fora do prumo na parede do box.", photos: 1 }),
+  P(6, "hid", "hid", "Área de serviço", "Falta o registro do tanque", "prime", 360, 160),
+  P(7, "hid", "hid", "Cozinha", "Esgoto da pia vazando", "wack", 300, 142, { done: true }),
+  P(11, "hid-old", "hid", "Banheiro social", "Caixa sifonada trincada", "wack", 160, 90),
+  P(12, "hid-old", "hid", "Cozinha", "Falta o ponto do filtro", "wack", 250, 135),
+];
+const PLANS0 = {
+  geral: { key: "geral", disc: null, name: "Planta baixa 901" },
+  hid: { key: "hid", disc: "hid", name: "Hidráulica · Tipologia A", olderName: "Hidráulica · Tipologia A, revisão 1", olderDate: "12/11/2026" },
+};
+const COS0 = [
+  { id: "wack", name: "Wack Hidráulica", disc: ["hid"], active: true, elsewhere: 3 },
+  { id: "luz", name: "Luz Forte Elétrica", disc: ["ele"], active: true, elsewhere: 4 },
+  { id: "prime", name: "Prime Instalações", disc: ["hid"], active: true, elsewhere: 0 },
+  { id: "fiorini", name: "Fiorini Elétrica", disc: ["ele"], active: false, elsewhere: 2 },
+];
+const PDF = { file: "Projeto-Torre-A.pdf", base: "Projeto-Torre-A", size: "3,2 MB" };
+const IMG = { file: "IMG_2041.jpg", base: "IMG_2041", size: "2,1 MB" };
+const PAGES = [
+  { n: 1, title: "Térreo", kind: "terreo" },
+  { n: 2, title: "Pavimento tipo", kind: "tipo" },
+  { n: 3, title: null, kind: "corte" },
+  { n: 4, title: "Cobertura", kind: "cob" },
+];
+const FLOORS = [10, 9, 8, 7, 6, 5, 4, 3, 2, 1];
+const FINALS = ["01", "02", "03", "04", "05", "06", "07", "08"];
+const unitId = (f, fin) => String(f) + fin;
+const plural = (n, one, many) => n + " " + (n === 1 ? one : many);
+const clone = x => JSON.parse(JSON.stringify(x));
+const discName = k => k ? DISC[k].name : "Geral";
+const discColor = k => k ? DISC[k].color : GERAL_DOT;
+function newUpload(kind, disc) {
+  return {
+    kind, step: 0, page: kind === "pdf" ? null : 0,
+    crop: { x: 0, y: 0, w: 1, h: 1 }, cropping: false, cz: 1, cpx: 0, cpy: 0, touched: false,
+    name: kind === "pdf" ? "" : IMG.base, nameFrom: kind === "pdf" ? null : "file",
+    disc: disc === undefined ? "hid" : disc, units: ["901"],
+  };
+}
+// Estados congelados para a galeria de QA: cada nome abre a tela já no estado desenhado.
+const upload = patch => Object.assign(newUpload("pdf", "ele"), patch);
+const PIN_DRAFT = n => {
+  const p = PINS0.find(x => x.n === n);
+  return { edit: p.n, fx: p.fx, fy: p.fy, plan: p.plan, disc: p.disc, room: p.room, text: p.text, desc: p.desc || "", co: p.co || "", photos: p.photos, err: false };
+};
+const NEW_DRAFT = { fx: 0.52, fy: 0.46, plan: "geral", disc: "ele", room: "Sala", text: "", desc: "", co: "luz", photos: 0, err: false };
+const CO_EDIT = { id: "luz", name: "Luz Forte Elétrica", disc: ["ele"], err: false };
+const coPatch = (desk, coDraft, extra) => Object.assign({ coDraft }, desk ? { dialog: { kind: "coEdit" } } : { sheet: { kind: "coEdit" } }, extra || {});
+const PRESETS = {
+  planta: {
+    "pins-list": () => ({}),
+    "pin-detail": () => ({ sel: 1 }),
+    "pin-detail-other": () => ({ sel: 2 }),
+    "new-pin": () => ({ draft: NEW_DRAFT }),
+    "new-pin-errors": () => ({ draft: Object.assign({}, NEW_DRAFT, { text: "", err: true }) }),
+    "edit-pin": () => ({ sel: 1, draft: PIN_DRAFT(1) }),
+    "delete-pin": () => ({ sel: 1, dialog: { kind: "delPin", n: 1 } }),
+    "all-pins": () => ({ filter: "all" }),
+    "local-tab": () => ({ view: "local" }),
+    "previous-revision": () => ({ plan: "hid", dialog: { kind: "revs" } }),
+    "move-pin": () => ({ plan: "hid", sel: 5, move: { n: 5 } }),
+    "delete-plan": () => ({ plan: "hid", dialog: { kind: "delPlan" } }),
+  },
+  subir: {
+    "pick-file": () => ({ up: upload({}) }),
+    "pick-page": () => ({ up: upload({ page: 1, name: "Térreo", nameFrom: "page" }) }),
+    "preview": () => ({ up: upload({ page: 1, name: "Térreo", nameFrom: "page", step: 1 }) }),
+    "crop": () => ({ up: upload({ page: 1, name: "Térreo", nameFrom: "page", step: 1, cropping: true, cz: 1.6 }) }),
+    "details": () => ({ up: upload({ page: 1, name: "Térreo", nameFrom: "page", step: 2, disc: "ele" }) }),
+    "image-details": () => ({ up: Object.assign(newUpload("img", "hid"), { step: 2 }) }),
+  },
+  empresas: {
+    "list": () => ({}),
+    "edit": (desk) => coPatch(desk, CO_EDIT),
+    "edit-error": (desk) => coPatch(desk, Object.assign({}, CO_EDIT, { name: "", err: true })),
+    "new": (desk) => coPatch(desk, { id: null, name: "", disc: [], err: false }),
+    "deactivate": () => ({ dialog: { kind: "coDeact", id: "luz" } }),
+  },
+};
+function presetFor(screen, state, desk) {
+  const make = (PRESETS[screen] || {})[state];
+  return make ? make(desk) : {};
+}
+const INK = "#1F2937", INK2 = "#64748B";
+function seg(h, key, x1, y1, x2, y2, w) { return h("line", { key, x1, y1, x2, y2, stroke: INK, strokeWidth: w || 3, strokeLinecap: "square" }); }
+function win(h, key, x1, y1, x2, y2) {
+  const v = x1 === x2;
+  return h("g", { key },
+    h("rect", { x: v ? x1 - 3 : x1, y: v ? y1 : y1 - 3, width: v ? 6 : x2 - x1, height: v ? y2 - y1 : 6, fill: "#FFFFFF" }),
+    h("line", { x1: v ? x1 - 2.5 : x1, y1: v ? y1 : y1 - 2.5, x2: v ? x2 - 2.5 : x2, y2: v ? y2 : y2 - 2.5, stroke: INK2, strokeWidth: 1 }),
+    h("line", { x1: v ? x1 + 2.5 : x1, y1: v ? y1 : y1 + 2.5, x2: v ? x2 + 2.5 : x2, y2: v ? y2 : y2 + 2.5, stroke: INK2, strokeWidth: 1 }));
+}
+function door(h, key, x, y, r, a0, a1) {
+  const rad = d => d * Math.PI / 180;
+  const p = d => [x + r * Math.cos(rad(d)), y + r * Math.sin(rad(d))];
+  const [ax, ay] = p(a0), [bx, by] = p(a1);
+  return h("g", { key }, h("line", { x1: x, y1: y, x2: ax, y2: ay, stroke: INK2, strokeWidth: 1 }),
+    h("path", { d: `M${ax} ${ay}A${r} ${r} 0 0 1 ${bx} ${by}`, fill: "none", stroke: INK2, strokeWidth: 0.75, strokeDasharray: "2 2" }));
+}
+// The unit plan of 901, as a user-uploaded drawing: white, untinted, high contrast.
+function planSvg(h) {
+  const walls = [
+    [10, 120, 80, 120], [104, 120, 140, 120], [162, 120, 212, 120], [236, 120, 390, 120],
+    [130, 10, 130, 120], [200, 10, 200, 120], [330, 10, 330, 58], [330, 82, 330, 120],
+    [230, 120, 230, 140], [230, 196, 230, 215], [230, 210, 300, 210], [322, 210, 390, 210],
+    [330, 120, 330, 150], [330, 172, 330, 210],
+  ];
+  return h("svg", { viewBox: `0 0 ${PLAN_W} ${PLAN_H}`, width: "100%", height: "100%", style: { display: "block" }, "aria-hidden": true },
+    h("rect", { x: 0, y: 0, width: PLAN_W, height: PLAN_H, fill: "#FFFFFF" }),
+    h("rect", { x: 10, y: 10, width: 380, height: 280, fill: "none", stroke: INK, strokeWidth: 5 }),
+    walls.map((w, i) => seg(h, "w" + i, w[0], w[1], w[2], w[3], 3)),
+    win(h, "n1", 35, 10, 95, 10), win(h, "n2", 235, 10, 300, 10), win(h, "n3", 10, 170, 10, 245), win(h, "n4", 250, 290, 370, 290), win(h, "n5", 230, 222, 230, 280),
+    door(h, "d1", 80, 120, 24, 0, -90), door(h, "d2", 140, 120, 22, 0, -90), door(h, "d3", 212, 120, 24, 0, -90), door(h, "d4", 330, 58, 24, 90, 0), door(h, "d5", 300, 210, 22, 0, 90),
+    h("rect", { key: "bench", x: 236, y: 126, width: 88, height: 14, fill: "none", stroke: INK2, strokeWidth: 1 }),
+    h("ellipse", { key: "wc1", cx: 186, cy: 30, rx: 7, ry: 9, fill: "none", stroke: INK2, strokeWidth: 1 }),
+    h("ellipse", { key: "wc2", cx: 376, cy: 30, rx: 7, ry: 9, fill: "none", stroke: INK2, strokeWidth: 1 }),
+    h("rect", { key: "bed", x: 240, y: 30, width: 60, height: 70, rx: 3, fill: "none", stroke: INK2, strokeWidth: 1 }),
+    h("rect", { key: "bed2", x: 30, y: 40, width: 50, height: 66, rx: 3, fill: "none", stroke: INK2, strokeWidth: 1 }),
+    h("rect", { key: "sofa", x: 30, y: 200, width: 24, height: 70, rx: 4, fill: "none", stroke: INK2, strokeWidth: 1 }),
+    ROOMS.map(r => h("text", { key: "t" + r.name, x: r.x + r.w / 2, y: r.y + r.h / 2 + (r.name === "Sala" ? -30 : 4), textAnchor: "middle", fontSize: 10, fontWeight: 600, letterSpacing: 0.6, fill: INK2, fontFamily: "var(--font-sans)" }, r.label)));
+}
+// One page of the architect's PDF. The floor page draws the eight units of a typical floor.
+function pageSvg(h, kind, opts) {
+  const o = opts || {};
+  const kids = [h("rect", { key: "bg", x: 0, y: 0, width: 400, height: 280, fill: "#FFFFFF" })];
+  const L = (k, a, b, c, d, w) => kids.push(h("line", { key: k, x1: a, y1: b, x2: c, y2: d, stroke: INK, strokeWidth: w || 2 }));
+  if (kind === "tipo") {
+    kids.push(h("rect", { key: "o", x: 10, y: 10, width: 380, height: 240, fill: "none", stroke: INK, strokeWidth: 3 }));
+    L("c1", 10, 120, 390, 120, 2.5); L("c2", 10, 150, 390, 150, 2.5);
+    [105, 200, 295].forEach((x, i) => { L("vt" + i, x, 10, x, 120, 2.5); L("vb" + i, x, 150, x, 250, 2.5); });
+    [10, 105, 200, 295].forEach((x, i) => {
+      L("it" + i, x + 45, 10, x + 45, 70, 1.25); L("ih" + i, x, 70, x + 60, 70, 1.25);
+      L("ib" + i, x + 45, 190, x + 45, 250, 1.25); L("ibh" + i, x, 190, x + 60, 190, 1.25);
+    });
+    if (!o.small) FINALS.forEach((f, i) => kids.push(h("text", { key: "f" + f, x: (i % 4) * 95 + 57, y: i < 4 ? 102 : 236, textAnchor: "middle", fontSize: 12, fontWeight: 700, fill: INK2, fontFamily: "var(--font-mono)" }, f)));
+  } else if (kind === "terreo") {
+    kids.push(h("rect", { key: "o", x: 10, y: 10, width: 380, height: 240, fill: "none", stroke: INK, strokeWidth: 3 }));
+    L("a", 150, 10, 150, 250, 2.5); L("b", 250, 10, 250, 250, 2.5); L("c", 150, 130, 250, 130, 2.5); L("d", 10, 160, 150, 160, 1.5);
+    kids.push(h("circle", { key: "e", cx: 200, cy: 190, r: 30, fill: "none", stroke: INK2, strokeWidth: 1.25 }));
+  } else if (kind === "corte") {
+    kids.push(h("rect", { key: "o", x: 120, y: 20, width: 160, height: 230, fill: "none", stroke: INK, strokeWidth: 3 }));
+    for (let i = 1; i < 10; i++) L("f" + i, 120, 20 + i * 23, 280, 20 + i * 23, 1.5);
+    L("g", 40, 250, 360, 250, 2);
+  } else {
+    kids.push(h("rect", { key: "o", x: 40, y: 30, width: 320, height: 200, fill: "none", stroke: INK, strokeWidth: 3 }));
+    L("r1", 40, 30, 200, 130, 1.5); L("r2", 360, 30, 200, 130, 1.5); L("r3", 40, 230, 200, 130, 1.5); L("r4", 360, 230, 200, 130, 1.5);
+    kids.push(h("rect", { key: "cx", x: 170, y: 110, width: 60, height: 40, fill: "none", stroke: INK2, strokeWidth: 1.25 }));
+  }
+  if (!o.small) {
+    kids.push(h("rect", { key: "tb", x: 290, y: 256, width: 100, height: 18, fill: "none", stroke: INK2, strokeWidth: 0.75 }));
+    kids.push(h("line", { key: "tb2", x1: 296, y1: 265, x2: 370, y2: 265, stroke: INK2, strokeWidth: 2.5 }));
+  }
+  return h("svg", { viewBox: "0 0 400 280", width: "100%", height: "100%", style: { display: "block" }, preserveAspectRatio: "xMidYMid meet", "aria-hidden": true }, kids);
+}
+// A photo of a printed unit plan, for the image upload.
+function photoSvg(h) {
+  return h("svg", { viewBox: "0 0 400 280", width: "100%", height: "100%", style: { display: "block" }, "aria-hidden": true },
+    h("rect", { x: 0, y: 0, width: 400, height: 280, fill: "#E7E5E4" }),
+    h("g", { transform: "translate(28 14) rotate(-1.2) scale(0.86)" }, h("rect", { x: 0, y: 0, width: 400, height: 300, fill: "#FFFFFF" }), planSvg(h).props.children));
+}
+const LUCIDE = {
+  minus: [["path", { d: "M5 12h14" }]],
+  upload: [["path", { d: "M12 3v12" }], ["path", { d: "m17 8-5-5-5 5" }], ["path", { d: "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" }]],
+  camera: [["path", { d: "M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z" }], ["circle", { cx: 12, cy: 13, r: 3 }]],
+  "file-text": [["path", { d: "M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" }], ["path", { d: "M14 2v5a1 1 0 0 0 1 1h5" }], ["path", { d: "M10 9H8" }], ["path", { d: "M16 13H8" }], ["path", { d: "M16 17H8" }]],
+  image: [["rect", { width: 18, height: 18, x: 3, y: 3, rx: 2, ry: 2 }], ["circle", { cx: 9, cy: 9, r: 2 }], ["path", { d: "m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" }]],
+  crop: [["path", { d: "M6 2v14a2 2 0 0 0 2 2h14" }], ["path", { d: "M18 22V8a2 2 0 0 0-2-2H2" }]],
+  maximize: [["path", { d: "M8 3H5a2 2 0 0 0-2 2v3" }], ["path", { d: "M21 8V5a2 2 0 0 0-2-2h-3" }], ["path", { d: "M3 16v3a2 2 0 0 0 2 2h3" }], ["path", { d: "M16 21h3a2 2 0 0 0 2-2v-3" }]],
+  send: [["path", { d: "M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z" }], ["path", { d: "m21.854 2.147-10.94 10.939" }]],
+};
+
+class Component extends DCLogic {
+  rootRef = React.createRef();
+  scrollRef = React.createRef();
+  url = (() => { try { return new URLSearchParams(window.location.search); } catch (e) { return new URLSearchParams(); } })();
+  state = Object.assign({ w: 1280, dark: null, vw: 0, cw: 0, fw: 0 }, this.base());
+
+  prop(k) { const u = this.url && this.url.get(k); if (u != null) return u === "true" ? true : u === "false" ? false : u; return this.props ? this.props[k] : undefined; }
+  isDark() { return this.state.dark ?? (this.prop("theme") === "dark"); }
+  isDesk() { const vp = this.prop("viewport") ?? "auto"; return vp === "desktop" || (vp !== "mobile" && this.state.w >= 768); }
+  DS() { return window.BluPrintDesignSystem_d4fa62 || {}; }
+  ic(name, size, style) {
+    const h = React.createElement, s = size || 18;
+    if (LUCIDE[name]) return h("svg", { width: s, height: s, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true, style: Object.assign({ flex: "none" }, style) }, LUCIDE[name].map((n, i) => h(n[0], Object.assign({ key: i }, n[1]))));
+    const DS = this.DS(); return DS.Icon ? h(DS.Icon, { name, size: s, style }) : null;
+  }
+
+  base() {
+    const screen = this.prop("screen") ?? "planta";
+    const desk = (this.prop("viewport") ?? "auto") !== "mobile";
+    return Object.assign({
+      screen, view: "planta", plan: "geral", filter: "pend", z: 1, px: 0, py: 0, sel: null, draft: null,
+      menu: null, dialog: null, toast: null, sheet: null, comment: "", help: null, move: null,
+      pins: clone(PINS0), plans: clone(PLANS0), cos: clone(COS0), nextN: 13,
+      up: screen === "subir" ? newUpload("pdf", "ele") : null, coDraft: null,
+    }, presetFor(screen, this.prop("state") ?? "live", desk));
+  }
+  componentDidMount() {
+    const el = this.rootRef.current;
+    if (el && window.ResizeObserver) { this.ro = new ResizeObserver(([e]) => this.setState({ w: e.contentRect.width, h: e.contentRect.height })); this.ro.observe(el); }
+    window.addEventListener("pointermove", this.onWinMove);
+    window.addEventListener("pointerup", this.onWinUp);
+  }
+  componentWillUnmount() {
+    if (this.ro) this.ro.disconnect(); if (this.vro) this.vro.disconnect(); if (this.cro) this.cro.disconnect(); if (this.fro) this.fro.disconnect();
+    clearTimeout(this.tt);
+    window.removeEventListener("pointermove", this.onWinMove);
+    window.removeEventListener("pointerup", this.onWinUp);
+  }
+  componentDidUpdate(prev) {
+    const p = this.props;
+    if (["screen"].some(k => prev[k] !== p[k])) this.setState(this.base());
+    if (prev.theme !== p.theme) this.setState({ dark: null });
+  }
+  noop = e => { if (e && e.preventDefault) e.preventDefault(); };
+  viewRef = el => {
+    if (this.vro) { this.vro.disconnect(); this.vro = null; }
+    if (el && window.ResizeObserver) { this.vro = new ResizeObserver(([e]) => { const w = e.contentRect.width; if (Math.abs(w - this.state.vw) > 0.5) this.setState({ vw: w, z: 1, px: 0, py: 0 }); }); this.vro.observe(el); }
+  };
+  cropRef = el => {
+    this.cropEl = el;
+    if (this.cro) { this.cro.disconnect(); this.cro = null; }
+    if (el && window.ResizeObserver) { this.cro = new ResizeObserver(([e]) => { const w = e.contentRect.width; if (Math.abs(w - this.state.cw) > 0.5) this.setState({ cw: w }); }); this.cro.observe(el); }
+  };
+  facRef = el => {
+    if (this.fro) { this.fro.disconnect(); this.fro = null; }
+    if (el && window.ResizeObserver) { this.fro = new ResizeObserver(([e]) => { const w = e.contentRect.width; if (Math.abs(w - this.state.fw) > 0.5) this.setState({ fw: w }); }); this.fro.observe(el); }
+  };
+  toastFor(text, action, tone) {
+    clearTimeout(this.tt);
+    this.setState({ toast: { text, action, tone: tone || "success" } });
+    this.tt = setTimeout(() => this.setState({ toast: null }), 7000);
+  }
+  scrollTo(id, offset) {
+    setTimeout(() => {
+      const root = this.rootRef.current, sc = this.scrollRef.current;
+      const el = root && root.querySelector("#" + id);
+      if (el && sc) sc.scrollTop += el.getBoundingClientRect().top - sc.getBoundingClientRect().top - (offset == null ? 12 : offset);
+    }, 40);
+  }
+  go(screen, extra) { const sc = this.scrollRef.current; if (sc) sc.scrollTop = 0; this.setState(Object.assign({ screen, menu: null, dialog: null, sheet: null }, extra)); }
+
+  // Plan viewer: zoom keeps the pins at a readable size, drag pans, a tap marks a new pin.
+  // On a phone the viewer is tall while browsing and shrinks to the plan's own height once a pin or a new pin is open.
+  compact() { const st = this.state; return !this.isDesk() && (st.draft != null || st.sel != null); }
+  geo(c) {
+    const st = this.state, W = st.vw, full = W * PLAN_H / PLAN_W, compact = c == null ? this.compact() : c;
+    const top = this.isDesk() ? 56 : 0;
+    const VH = this.isDesk() ? Math.min(full + top, Math.max(360, (st.h || 800) - 348)) : compact ? full : Math.max(full, Math.min((st.h || 844) - 420, W * 1.15));
+    const s0 = Math.min(W / PLAN_W, (VH - top) / PLAN_H), PW = PLAN_W * s0, PH = PLAN_H * s0;
+    return { W, VH, PW, PH, ox: (W - PW) / 2, oy: top + (VH - top - PH) / 2, top };
+  }
+  clampTo(g, px, py, z, pad) {
+    const ax = (v, size, view, o, a, b) => size <= view - a - b ? a + (view - a - b - size) / 2 - o : Math.min(a - o, Math.max(view - b - size - o, v));
+    return { px: ax(px, g.PW * z, g.W, g.ox, pad, pad), py: ax(py, g.PH * z, g.VH, g.oy, g.top || 0, g.bot || 0) };
+  }
+  clampPan(px, py, z, g) { return this.clampTo(g || this.geo(), px, py, z, 0); }
+  pan() { const st = this.state; return this.clampPan(st.px, st.py, st.z); }
+  pinSize() { return Math.min(32, 24 * Math.sqrt(this.state.z)); }
+  pinAt(p) { const st = this.state, g = this.geo(), q = this.pan(); return { x: g.ox + q.px + st.z * p.fx * g.PW, y: g.oy + q.py + st.z * p.fy * g.PH - 0.496 * this.pinSize() }; }
+  shownPins() { const st = this.state; return st.vw ? st.pins.filter(p => p.plan === st.plan && (st.filter === "all" || !p.done || p.n === st.sel)) : []; }
+  zoomBy(f) {
+    const st = this.state, g = this.geo(), q = this.pan();
+    let z = Math.min(3.4, Math.max(1, st.z * f)); if (z < 1.05) z = 1;
+    const cx = g.W / 2 - g.ox, cy = g.VH / 2 - g.oy;
+    this.setState(Object.assign({ z }, this.clampPan(cx - (cx - q.px) * z / st.z, cy - (cy - q.py) * z / st.z, z)));
+  }
+  focusOn(fx, fy, compact) {
+    const st = this.state; if (st.z <= 1) return {};
+    const g = this.geo(compact);
+    return this.clampPan(g.W / 2 - g.ox - st.z * fx * g.PW, g.VH / 2 - g.oy - st.z * fy * g.PH, st.z, g);
+  }
+  // Crop: the page fits a tall canvas on a phone; zoom centres the box, a drag off the box pans.
+  cgeo() {
+    const st = this.state, W = st.cw || 0, R = 280 / 400, pad = 20, top = 60, bot = 64;
+    const full = (W - 2 * pad) * R + top + bot;
+    const VH = this.isDesk() ? full : Math.max(full, Math.min((st.h || 844) - 372, W * 1.3));
+    const PW = Math.min(W - 2 * pad, (VH - top - bot) / R), PH = PW * R;
+    return { W, VH, PW, PH, ox: (W - PW) / 2, oy: top + (VH - top - bot - PH) / 2, pad, top, bot };
+  }
+  cpan() { const u = this.state.up, g = this.cgeo(); return this.clampTo(g, u.cpx || 0, u.cpy || 0, u.cz || 1, g.pad); }
+  cropZoom(f) {
+    const u = this.state.up, g = this.cgeo(), c = u.crop;
+    let z = Math.min(4, Math.max(1, (u.cz || 1) * f)); if (z < 1.05) z = 1;
+    const q = this.clampTo(g, g.W / 2 - g.ox - z * (c.x + c.w / 2) * g.PW, g.VH / 2 - g.oy - z * (c.y + c.h / 2) * g.PH, z, g.pad);
+    this.setUp({ cz: z, cpx: q.px, cpy: q.py, touched: true });
+  }
+  cropPanDown = e => {
+    if (e.button || (this.state.up.cz || 1) <= 1) return;
+    const q = this.cpan(); this.drag = { kind: "cpan", x: e.clientX, y: e.clientY, px: q.px, py: q.py };
+  };
+  onViewDown = e => {
+    if (e.button) return;
+    const q = this.pan();
+    this.drag = { kind: "pan", x: e.clientX, y: e.clientY, px: q.px, py: q.py, moved: false, rect: e.currentTarget.getBoundingClientRect() };
+  };
+  onWinMove = e => {
+    const d = this.drag; if (!d) return;
+    const dx = e.clientX - d.x, dy = e.clientY - d.y;
+    if (Math.abs(dx) + Math.abs(dy) > 6) d.moved = true;
+    if (d.kind === "pan") { if (d.moved && this.state.z > 1) this.setState(this.clampPan(d.px + dx, d.py + dy, this.state.z)); return; }
+    const u = this.state.up; if (!u) return;
+    if (d.kind === "cpan") { const g = this.cgeo(), q = this.clampTo(g, d.px + dx, d.py + dy, u.cz || 1, g.pad); this.setUp({ cpx: q.px, cpy: q.py }); return; }
+    const cw = d.rect.width, ch = d.rect.height;
+    const fx = dx / cw, fy = dy / ch, c0 = d.crop, m = 0.08;
+    let { x, y, w, h } = c0;
+    if (d.kind === "move") { x = Math.min(1 - w, Math.max(0, c0.x + fx)); y = Math.min(1 - h, Math.max(0, c0.y + fy)); }
+    else {
+      const c = d.corner, left = c === 0 || c === 3, top = c === 0 || c === 1;
+      if (left) { x = Math.min(c0.x + c0.w - m, Math.max(0, c0.x + fx)); w = c0.x + c0.w - x; } else w = Math.min(1 - c0.x, Math.max(m, c0.w + fx));
+      if (top) { y = Math.min(c0.y + c0.h - m, Math.max(0, c0.y + fy)); h = c0.y + c0.h - y; } else h = Math.min(1 - c0.y, Math.max(m, c0.h + fy));
+    }
+    this.setState({ up: Object.assign({}, u, { crop: { x, y, w, h } }) });
+  };
+  onWinUp = e => {
+    const d = this.drag; this.drag = null;
+    if (!d || d.kind !== "pan" || d.moved) return;
+    const st = this.state, r = d.rect, g = this.geo(), q = this.pan();
+    const fx = (e.clientX - r.left - g.ox - q.px) / (st.z * g.PW), fy = (e.clientY - r.top - g.oy - q.py) / (st.z * g.PH);
+    if (fx < 0 || fx > 1 || fy < 0 || fy > 1) return;
+    if (st.move) return this.moveTo(fx, fy);
+    // Overlapping pins: a tap goes to the pin whose head is nearest, within the 44 px target.
+    const lx = e.clientX - r.left, ly = e.clientY - r.top;
+    const hit = this.shownPins().map(p => { const q = this.pinAt(p); return { p, d: Math.hypot(q.x - lx, q.y - ly) }; }).filter(o => o.d <= 22).sort((a, b) => a.d - b.d)[0];
+    if (hit) return this.selectPin(hit.p.n);
+    this.newDraft(fx, fy);
+  };
+  cropDown = (kind, corner) => e => {
+    e.stopPropagation(); e.preventDefault();
+    const u = this.state.up, g = this.cgeo(), z = u.cz || 1;
+    this.drag = { kind, corner, x: e.clientX, y: e.clientY, crop: Object.assign({}, u.crop), rect: { width: z * g.PW, height: z * g.PH } };
+    if (!u.touched) this.setUp({ touched: true });
+  };
+
+  defaultCo(disc) { const list = this.state.cos.filter(c => c.active && c.disc.includes(disc)); return list.length === 1 ? list[0].id : ""; }
+  newDraft(fx, fy) {
+    const st = this.state, plan = st.plans[st.plan];
+    const disc = plan.disc || "hid";
+    this.setState({ sel: null, menu: null, ...this.focusOn(fx, fy, true), draft: { fx, fy, plan: st.plan, disc, room: roomAt(fx * PLAN_W, fy * PLAN_H), text: "", desc: "", co: plan.disc ? this.defaultCo(disc) : "", photos: 0, err: false } });
+    if (!this.isDesk()) this.scrollTo("pp-plan", 8);
+  }
+  editDraft(p) { this.setState({ draft: { edit: p.n, fx: p.fx, fy: p.fy, plan: p.plan, disc: p.disc, room: p.room, text: p.text, desc: p.desc || "", co: p.co || "", photos: p.photos, err: false }, menu: null }); }
+  saveDraft = () => {
+    const st = this.state, d = st.draft;
+    if (!d.text.trim()) return this.setState({ draft: Object.assign({}, d, { err: true }) });
+    if (d.edit) {
+      this.setState({ pins: st.pins.map(p => p.n === d.edit ? Object.assign({}, p, { disc: d.disc, room: d.room, text: d.text.trim(), desc: d.desc.trim() || null, co: d.co || null, photos: d.photos }) : p), draft: null, sel: d.edit });
+      return this.toastFor("Pin " + d.edit + " salvo.");
+    }
+    const n = st.nextN, before = st.pins;
+    this.setState({ pins: before.concat([P(n, d.plan, d.disc, d.room, d.text.trim(), d.co || null, d.fx * PLAN_W, d.fy * PLAN_H, { desc: d.desc.trim() || null, photos: d.photos, by: "me" })]), nextN: n + 1, draft: null, sel: null, filter: "pend" });
+    this.toastFor("Pin " + n + " salvo.", { label: "Desfazer", go: () => this.setState({ pins: before, toast: null }) });
+  };
+  setDone(n, done) {
+    const before = this.state.pins;
+    this.setState({ pins: before.map(p => p.n === n ? Object.assign({}, p, { done }) : p) });
+    if (done) this.toastFor("Pin " + n + " concluído.", { label: "Desfazer", go: () => this.setState({ pins: before, toast: null }) });
+  }
+  pickPlan(key) {
+    if (!this.state.plans[key]) return this.startUpload(key);
+    this.setState({ plan: key, sel: null, draft: null, z: 1, px: 0, py: 0, menu: null });
+  }
+  startUpload(disc) { const desk = this.isDesk(); this.setState({ pickerDisc: disc === "geral" ? null : disc, sheet: desk ? null : { kind: "picker" }, dialog: desk ? { kind: "picker" } : null, menu: null }); }
+  pickFile(kind) {
+    const disc = this.state.pickerDisc === undefined ? "hid" : this.state.pickerDisc;
+    this.go("subir", { up: newUpload(kind, disc), sheet: null, dialog: null });
+  }
+
+  // Mover de planta: pick the plan, then tap the pin's new place on it.
+  moveTargets(p) { const st = this.state; return Object.keys(st.plans).filter(k => k !== p.plan && (k === "geral" || k === p.disc)); }
+  startMove(n, key) {
+    this.setState({ plan: key, move: { n }, sel: null, draft: null, dialog: null, menu: null, view: "planta", z: 1, px: 0, py: 0, filter: "pend" });
+    if (!this.isDesk()) this.scrollTo("pp-plan", 8);
+  }
+  moveTo(fx, fy) {
+    const st = this.state, n = st.move.n, before = st.pins, from = before.find(p => p.n === n);
+    const to = st.plan, old = from.plan.endsWith("-old");
+    this.setState({ pins: before.map(p => p.n === n ? Object.assign({}, p, { plan: to, fx, fy, room: roomAt(fx * PLAN_W, fy * PLAN_H) }) : p), move: null, sel: n });
+    this.toastFor("Pin " + n + (old ? " na planta atual." : " em " + st.plans[to].name + "."), { label: "Desfazer", go: () => this.setState({ pins: before, toast: null, sel: null }) });
+  }
+
+  // Shared bits
+  help(key, label, lines) {
+    const h = React.createElement, open = this.state.help === key;
+    return h("button", { type: "button", className: "pp-help", "aria-label": "Ajuda: " + label, "aria-expanded": open, "aria-controls": "pp-help-" + key, onClick: () => this.setState({ help: open ? null : key }) }, h("span", null, this.ic("circle-help", 18)));
+  }
+  helpBox(key, lines) { const h = React.createElement; return this.state.help === key ? h("div", { id: "pp-help-" + key, className: "pp-helpbox" }, lines.map((t, i) => h("p", { key: i }, t))) : null; }
+  facts(rows) { const h = React.createElement; return h("ul", { className: "pp-facts" }, rows.filter(Boolean).map((r, i) => h("li", { key: i }, this.ic(r[0], 20), h("span", null, r[1])))); }
+  dot(color) { return React.createElement("span", { className: "pp-dot", style: { background: color }, "aria-hidden": true }); }
+  pinGlyph(p, size, ring) {
+    const h = React.createElement, c = discColor(p.disc);
+    return h("svg", { width: size, height: size, viewBox: "0 0 24 24", "aria-hidden": true, style: { overflow: "visible", flex: "none", display: "block" } },
+      ring ? h("circle", { cx: 12, cy: 10, r: 11.5, fill: "none", stroke: "var(--primary)", strokeWidth: 2.5 }) : null,
+      h("path", { d: PIN_D, fill: p.done ? "#FFFFFF" : c, stroke: p.done ? c : "var(--pin-outline)", strokeWidth: p.done ? 2 : 1.5, strokeLinejoin: "round" }),
+      p.done ? h("path", { d: "M8.2 10.2l2.6 2.6 5-5.2", fill: "none", stroke: c, strokeWidth: 2.2, strokeLinecap: "round", strokeLinejoin: "round" })
+        : h("text", { x: 12, y: 13.9, textAnchor: "middle", fontSize: 11, fontWeight: 700, fill: "#FFFFFF", fontFamily: "var(--font-sans)" }, p.n == null ? "" : String(p.n)));
+  }
+  sectionHead(title, right, id, help) {
+    const h = React.createElement;
+    const head = h("div", { style: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: "var(--space-3)", minHeight: "var(--tap-min)" } },
+      h("div", { style: { display: "flex", alignItems: "center", gap: "var(--space-1)", minWidth: 0 } }, h("h2", { id, className: "pp-h2" }, title), help ? this.help(help.key, title, help.lines) : null), right || null);
+    return help ? h("div", { style: { display: "grid", gap: "var(--space-2)" } }, head, this.helpBox(help.key, help.lines)) : head;
+  }
+  muted(text, extra) { return React.createElement("p", { style: Object.assign({ margin: 0, fontSize: "var(--text-sm)", color: "var(--muted-foreground)", lineHeight: "var(--leading-normal)", textWrap: "pretty" }, extra) }, text); }
+  dots(label) { const DS = this.DS(); return React.createElement(DS.Button, { variant: "ghost", size: "icon", "aria-label": label }, this.ic("ellipsis", 20)); }
+  menuEl(key, items, trigger, label) {
+    const DS = this.DS(), h = React.createElement;
+    return h(DS.DropdownMenu, { key, trigger, open: this.state.menu === key, onOpenChange: v => this.setState({ menu: v ? key : null }), align: "end", width: 248, label },
+      items.filter(Boolean).map((it, i) => it === "sep" ? h(DS.DropdownMenuSeparator, { key: "s" + i }) :
+        h(DS.DropdownMenuItem, { key: it.label, icon: this.ic(it.icon, 18), destructive: it.danger, disabled: it.disabled, onSelect: () => { this.setState({ menu: null }); if (it.go) it.go(); } }, it.label)));
+  }
+  field(label, control, opts) {
+    const h = React.createElement, o = opts || {};
+    return h("div", { style: { display: "grid", gap: "var(--space-2)" } },
+      h("div", { style: { display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: "var(--space-2)" } },
+        h("label", { htmlFor: o.id, className: "pp-label" }, label, o.optional ? h("span", { style: { fontWeight: 400, color: "var(--muted-foreground)" } }, " (opcional)") : null),
+        o.right || null),
+      control,
+      o.error ? h("div", { role: "alert", style: { display: "flex", gap: "var(--space-2)", alignItems: "center", fontSize: "var(--text-sm)", color: "var(--destructive)" } }, this.ic("circle-alert", 16), o.error)
+        : o.hint ? h("div", { style: { fontSize: "var(--text-sm)", color: "var(--muted-foreground)" } }, o.hint) : null);
+  }
+
+  // 901, Planta tab: one chip per discipline plan, the plan on a white field, and the pins of that plan only.
+  pendOn(key) { return this.state.pins.filter(p => p.plan === key && !p.done).length; }
+  planChips() {
+    const h = React.createElement, st = this.state;
+    return h("div", { className: "pp-chips", role: "group", "aria-label": "Plantas da 901" },
+      ["geral"].concat(DISC_KEYS).map(k => {
+        const plan = st.plans[k], disc = k === "geral" ? null : k;
+        if (!plan) return h("button", { key: k, type: "button", className: "no-toggle no-toggle--add", onClick: () => this.startUpload(k) }, this.ic("plus", 16), discName(disc));
+        return h("button", { key: k, type: "button", className: "no-toggle", "aria-pressed": st.plan === k, onClick: () => this.pickPlan(k) },
+          this.dot(discColor(disc)), discName(disc), h("span", { className: "pp-count", "aria-label": this.pendOn(k) + " pendentes" }, this.pendOn(k)));
+      }));
+  }
+  selectPin(n) {
+    const st = this.state, p = st.pins.find(x => x.n === n);
+    this.setState(Object.assign({ sel: n, draft: null, menu: null, comment: "" }, p ? this.focusOn(p.fx, p.fy, true) : {}));
+    if (!this.isDesk()) this.scrollTo("pp-plan", 8);
+  }
+  viewer(desk) {
+    const h = React.createElement, st = this.state;
+    const plan = st.plans[st.plan], g = this.geo(), W = g.W, z = st.z, q = this.pan();
+    const s = this.pinSize();
+    const at = (p, key, ring, onClick, label) => {
+      const r = this.pinAt(p), X = r.x, Yh = r.y;
+      return h("button", { key, type: "button", className: "pp-pin", "aria-label": label, style: { left: X - 22 + "px", top: Yh - 22 + "px", zIndex: ring ? 3 : 2 }, onClick },
+        h("span", { style: { position: "absolute", left: 22 - s / 2 + "px", top: 22 - s * 10 / 24 + "px" } }, this.pinGlyph(p, s, ring)));
+    };
+    const pins = this.shownPins();
+    const d = st.draft && !st.draft.edit && st.draft.plan === st.plan ? st.draft : null;
+    const items = [
+      { label: "Subir revisão", icon: "upload", go: () => this.startUpload(st.plan) },
+      { label: "Renomear planta", icon: "pencil", go: () => this.setState({ dialog: { kind: "rename", value: plan.name } }) },
+      plan.olderName ? { label: "Revisão anterior", icon: "layers", go: () => this.setState({ dialog: { kind: "revs" } }) } : null,
+      "sep",
+      { label: "Apagar planta", icon: "trash-2", danger: true, go: () => this.setState({ dialog: { kind: "delPlan" } }) },
+    ];
+    const tap = desk ? "Clique" : "Toque";
+    const pill = st.move ? h("div", { className: "pp-pill pp-pill--act", role: "status" }, this.ic("map-pin", 16), h("span", { className: "pp-pill__t" }, tap + " no novo lugar do pin " + st.move.n))
+      : h("div", { className: "pp-pill" }, this.dot(discColor(plan.disc)), h("span", { className: "pp-pill__t" }, plan.name));
+    return h("section", { id: "pp-plan", className: "pp-viewbox" + (desk ? "" : " pp-bleed"), "aria-label": "Planta " + plan.name },
+      h("div", { ref: this.viewRef, className: "pp-view" + (z > 1 ? " pp-view--zoomed" : ""), style: W ? { height: g.VH + "px" } : { aspectRatio: PLAN_W + " / " + PLAN_H }, onPointerDown: this.onViewDown, "aria-label": tap + " na planta para marcar um pin" },
+        W ? h("div", { className: "pp-layer", style: { left: g.ox + "px", top: g.oy + "px", width: g.PW + "px", height: g.PH + "px", transform: `translate(${q.px}px, ${q.py}px) scale(${z})` } }, planSvg(h)) : null,
+        pins.map(p => at(p, "p" + p.n, st.sel === p.n, () => this.selectPin(p.n), "Pin " + p.n + ", " + p.text)),
+        d && W ? at({ n: st.nextN, disc: d.disc, fx: d.fx, fy: d.fy }, "draft", true, () => {}, "Pin novo") : null,
+        h("div", { className: "pp-zoom", onPointerDown: e => e.stopPropagation() },
+          h("button", { type: "button", "aria-label": "Aproximar", disabled: z >= 3.4, onClick: () => this.zoomBy(1.5) }, this.ic("plus", 20)),
+          h("button", { type: "button", "aria-label": "Afastar", disabled: z <= 1, onClick: () => this.zoomBy(1 / 1.5) }, this.ic("minus", 20)))),
+      this.compact() ? null : pill,
+      st.move || this.compact() ? null : h("div", { className: "pp-fab", onPointerDown: e => e.stopPropagation() }, this.menuEl("plan", items, this.dots("Ações da planta"), "Ações da planta")));
+  }
+  coName(id) { const c = this.state.cos.find(x => x.id === id); return c ? c.name : null; }
+  pinMeta(p, geral) { return [p.room, geral ? DISC[p.disc].name : null, this.coName(p.co) || "Sem empresa"].filter(Boolean).join(" · "); }
+  emptyBlock(title, desc) {
+    const h = React.createElement;
+    return h("div", { role: "status", style: { display: "grid", justifyItems: "center", textAlign: "center", gap: "var(--space-3)", padding: "var(--space-8) var(--space-4)" } },
+      h("span", { style: { display: "inline-grid", placeItems: "center", width: "48px", height: "48px", borderRadius: "999px", background: "var(--muted)", color: "var(--muted-foreground)" } }, this.ic("map-pin", 24)),
+      h("div", { style: { display: "grid", gap: "var(--space-1)" } },
+        h("p", { style: { margin: 0, fontSize: "var(--text-base)", fontWeight: 600 } }, title),
+        desc ? h("p", { style: { margin: 0, fontSize: "var(--text-sm)", color: "var(--muted-foreground)" } }, desc) : null));
+  }
+  pinCard(p, desk, geral, action) {
+    const DS = this.DS(), h = React.createElement;
+    return h("article", { key: p.n, className: "pp-pincard" },
+      h(action ? "div" : "button", action ? { className: "pp-pincard__main", style: { cursor: "default" } } : { type: "button", className: "pp-pincard__main", onClick: () => this.selectPin(p.n) },
+        this.pinGlyph(p, 28),
+        h("span", { style: { minWidth: 0 } }, h("span", { className: "pp-pincard__title" }, p.text), h("span", { className: "pp-pincard__meta" }, this.pinMeta(p, geral)))),
+      h("div", { className: "pp-pincard__foot" },
+        p.photos ? h("span", { className: "pp-pincard__info", "aria-label": plural(p.photos, "foto", "fotos") }, this.ic("camera", 16), p.photos) : h("span"),
+        action ? action : p.done ? h(DS.Badge, { tone: "neutral", icon: this.ic("check", 14) }, "Concluído")
+          : h(DS.Button, { variant: "outline", size: desk ? "sm" : "md", iconStart: this.ic("check", 16), onClick: () => this.setDone(p.n, true) }, "Concluir")));
+  }
+  listPanel(desk) {
+    const DS = this.DS(), h = React.createElement, st = this.state, plan = st.plans[st.plan];
+    const all = st.pins.filter(p => p.plan === st.plan), pend = all.filter(p => !p.done);
+    const shown = (st.filter === "all" ? all : pend).slice().sort((a, b) => (a.done - b.done) || (a.n - b.n));
+    const oldPend = plan.olderName ? st.pins.filter(p => p.plan === st.plan + "-old" && !p.done).length : 0;
+    const tap = desk ? "Clique" : "Toque";
+    return h("section", { "aria-labelledby": "pp-list-t", style: { display: "grid", gap: "var(--space-3)", alignContent: "start" } },
+      this.sectionHead("Pins", h(DS.SegmentedControl, { size: desk ? "sm" : "md", label: "Mostrar", value: st.filter, onChange: v => this.setState({ filter: v }), options: [{ value: "pend", label: "Pendentes " + pend.length }, { value: "all", label: "Todos " + all.length }] }), "pp-list-t"),
+      oldPend ? h("div", { className: "no-note" }, this.ic("layers", 18), h("span", { style: { flex: 1 } }, plural(oldPend, "pendente", "pendentes") + " na revisão anterior"), h(DS.Button, { variant: "ghost", size: desk ? "sm" : "md", style: { color: "var(--primary)" }, onClick: () => this.setState({ dialog: { kind: "revs" } }) }, "Ver")) : null,
+      shown.length ? h("div", { className: "pp-pins" }, shown.map(p => this.pinCard(p, desk, st.plan === "geral")))
+        : h("div", { className: "pp-card" }, all.length ? this.emptyBlock("Nenhum pin pendente", null) : this.emptyBlock("Nenhum pin nesta planta", tap + " no ponto do problema na planta para marcar um.")));
+  }
+  movePanel(desk) {
+    const DS = this.DS(), h = React.createElement, st = this.state, p = st.pins.find(x => x.n === st.move.n);
+    this.moveActions = [h(DS.Button, { key: "c", variant: "outline", size: desk ? "md" : "lg", block: true, onClick: () => this.setState({ move: null }) }, "Cancelar")];
+    return h("section", { "aria-labelledby": "pp-move-t", style: { display: "grid", gap: "var(--space-4)", alignContent: "start" } },
+      h("div", { style: { display: "flex", alignItems: "center", gap: "var(--space-3)" } }, this.pinGlyph(p, 32), h("h2", { id: "pp-move-t", className: "pp-h2" }, "Mover pin " + p.n)),
+      h("p", { style: { margin: 0, fontSize: "var(--text-lg)", fontWeight: 500, lineHeight: "var(--leading-snug)" } }, p.text),
+      desk ? h("div", null, this.moveActions) : null);
+  }
+  canDelete(p) { return this.role() !== "assistant" || p.by === "me"; }
+  role() { return this.prop("role") ?? "manager"; }
+  detailPanel(desk) {
+    const DS = this.DS(), h = React.createElement, st = this.state;
+    const p = st.pins.find(x => x.n === st.sel), plan = st.plans[p.plan];
+    const del = this.canDelete(p);
+    const menu = this.menuEl("pin", [
+      (() => { const t = this.moveTargets(p); return { label: t.length ? "Mover de planta" : "Sem outra planta para mover", icon: "layers", disabled: !t.length, go: () => t.length === 1 ? this.startMove(p.n, t[0]) : this.setState({ dialog: { kind: "moveTo", n: p.n } }) }; })(),
+      "sep",
+      { label: del ? "Excluir pin" : "Só o autor ou o gerente exclui", icon: del ? "trash-2" : "lock", danger: del, disabled: !del, go: () => this.setState({ dialog: { kind: "delPin", n: p.n } }) },
+    ], this.dots("Ações do pin " + p.n), "Ações do pin " + p.n);
+    const kv = (k, v) => h("div", { key: k, className: "no-kv" }, h("span", { className: "no-kv__k" }, k), h("span", null, v));
+    const photos = p.photos ? h("div", { className: "pp-photos" }, Array.from({ length: p.photos }, (_, i) => h("div", { key: i, className: "pp-photo", style: { background: i ? "linear-gradient(135deg,#94A3B8,#475569)" : "linear-gradient(135deg,#CBD5E1,#64748B)" }, role: "img", "aria-label": "Foto " + (i + 1) }))) : null;
+    const comments = h("section", { style: { display: "grid", gap: "var(--space-3)" } },
+      h("h3", { style: { margin: 0, fontSize: "var(--text-base)", fontWeight: 600 } }, "Comentários"),
+      p.comments.map((c, i) => h("div", { key: i, style: { display: "grid", gap: "2px" } }, h("span", { style: { fontSize: "var(--text-sm)", fontWeight: 600 } }, c.who), h("span", null, c.text))),
+      h(DS.Input, { placeholder: "Escrever comentário", value: st.comment, onChange: e => this.setState({ comment: e.target.value }), "aria-label": "Comentário",
+        affix: h(DS.Button, { variant: "ghost", size: "icon-sm", "aria-label": "Enviar comentário", onClick: () => { if (!st.comment.trim()) return; this.setState({ pins: st.pins.map(x => x.n === p.n ? Object.assign({}, x, { comments: x.comments.concat([{ who: USER.name, text: st.comment.trim() }]) }) : x), comment: "" }); } }, this.ic("send", 18)) }));
+    this.pinActions = [
+      h(DS.Button, { key: "e", variant: "outline", size: desk ? "md" : "lg", style: { flex: "1 1 0" }, iconStart: this.ic("pencil", 18), onClick: () => this.editDraft(p) }, "Editar"),
+      p.done ? h(DS.Button, { key: "r", variant: "outline", size: desk ? "md" : "lg", style: { flex: "2 1 0" }, iconStart: this.ic("undo-2", 18), onClick: () => this.setDone(p.n, false) }, "Reabrir")
+        : h(DS.Button, { key: "c", size: desk ? "md" : "lg", style: { flex: "2 1 0" }, iconStart: this.ic("check", 18), onClick: () => this.setDone(p.n, true) }, "Concluir"),
+    ];
+    return h("section", { "aria-labelledby": "pp-pin-t", style: { display: "grid", gap: "var(--space-4)", alignContent: "start" } },
+      h("div", { style: { display: "flex", alignItems: "center", justifyContent: "space-between" } },
+        h("button", { type: "button", className: "es-back", onClick: () => this.setState({ sel: null }) }, this.ic("chevron-left", 20), "Pins"), menu),
+      h("div", { style: { display: "flex", alignItems: "center", gap: "var(--space-3)" } }, this.pinGlyph(p, 32),
+        h("h2", { id: "pp-pin-t", className: "pp-h2", style: { flex: 1 } }, "Pin " + p.n),
+        p.done ? h(DS.Badge, { tone: "neutral", icon: this.ic("check", 14) }, "Concluído") : h(DS.Badge, { tone: "primary", dot: true }, "Pendente")),
+      h("p", { className: "pp-ptitle" }, p.text),
+      p.desc ? h("p", { className: "pp-pdesc" }, p.desc) : null,
+      photos,
+      h("div", { className: "pp-card", style: { padding: "0 var(--space-4)" } },
+        kv("Cômodo", p.room), kv("Disciplina", h("span", { style: { display: "inline-flex", alignItems: "center", gap: "var(--space-2)" } }, this.dot(discColor(p.disc)), DISC[p.disc].name)),
+        kv("Empresa", this.coName(p.co) || "Sem empresa"), kv("Planta", plan.name)),
+      desk ? h("div", { style: { display: "flex", gap: "var(--space-2)" } }, this.pinActions) : null,
+      comments);
+  }
+  formPanel(desk) {
+    const DS = this.DS(), h = React.createElement, st = this.state, d = st.draft;
+    const set = patch => this.setState({ draft: Object.assign({}, st.draft, patch) });
+    const geral = d.plan === "geral" && !d.edit;
+    const cos = st.cos.filter(c => c.active && c.disc.includes(d.disc));
+    const photos = h("div", { className: "pp-photos" },
+      Array.from({ length: d.photos }, (_, i) => h("div", { key: i, className: "pp-photo", style: { background: "linear-gradient(135deg,#CBD5E1,#64748B)" }, role: "img", "aria-label": "Foto " + (i + 1) },
+        h("button", { type: "button", className: "pp-photo__x", "aria-label": "Tirar foto " + (i + 1), onClick: () => set({ photos: d.photos - 1 }) }, this.ic("x", 16)))),
+      d.photos < 3 ? h("button", { type: "button", className: "pp-photo pp-photo--add", onClick: () => set({ photos: d.photos + 1 }) }, this.ic("camera", 22), "Foto") : null);
+    this.formActions = [
+      h(DS.Button, { key: "c", variant: "outline", size: desk ? "md" : "lg", style: { flex: "1 1 0" }, onClick: () => this.setState({ draft: null, sel: d.edit || null }) }, "Cancelar"),
+      h(DS.Button, { key: "s", size: desk ? "md" : "lg", style: { flex: "2 1 0" }, onClick: this.saveDraft }, d.edit ? "Salvar" : "Salvar pin"),
+    ];
+    return h("section", { "aria-labelledby": "pp-form-t", style: { display: "grid", gap: "var(--space-5)", alignContent: "start" } },
+      h("div", { style: { display: "flex", alignItems: "center", gap: "var(--space-3)" } }, this.pinGlyph({ n: d.edit || st.nextN, disc: d.disc }, 32), h("h2", { id: "pp-form-t", className: "pp-h2" }, d.edit ? "Editar pin " + d.edit : "Pin novo")),
+      this.field("Fotos", photos, { optional: true, right: h("span", { className: "pp-count" }, d.photos + " de 3") }),
+      this.field("Título", h(DS.Input, { id: "pp-title", value: d.text, maxLength: TITLE_MAX, placeholder: "O que está errado?", "aria-invalid": d.err || undefined, onChange: e => set({ text: e.target.value.slice(0, TITLE_MAX), err: false }) }),
+        { id: "pp-title", error: d.err ? "Dê um título ao pin." : null, right: h("span", { className: "pp-count" }, d.text.length + " de " + TITLE_MAX) }),
+      this.field("Descrição", h("textarea", { id: "pp-desc", className: "pp-textarea", value: d.desc, placeholder: "Detalhes do problema", onChange: e => set({ desc: e.target.value }) }), { id: "pp-desc", optional: true }),
+      this.field("Cômodo", h("select", { id: "pp-room", className: "es-select", value: d.room, onChange: e => set({ room: e.target.value }) }, ROOM_NAMES.map(r => h("option", { key: r, value: r }, r))), { id: "pp-room" }),
+      geral ? this.field("Disciplina", h(DS.SegmentedControl, { block: true, label: "Disciplina", value: d.disc, onChange: v => set({ disc: v, co: this.defaultCo(v) }), options: DISC_KEYS.map(k => ({ value: k, label: DISC[k].name })) })) : null,
+      this.field("Empresa", h("select", { id: "pp-co", className: "es-select", value: d.co, onChange: e => set({ co: e.target.value }) }, h("option", { value: "" }, "Sem empresa"), cos.map(c => h("option", { key: c.id, value: c.id }, c.name))), { id: "pp-co", optional: true }),
+      desk ? h("div", { style: { display: "flex", gap: "var(--space-2)" } }, this.formActions) : null);
+  }
+  localBody(desk) {
+    const h = React.createElement, st = this.state;
+    const tiles = DISC_KEYS.map(k => {
+      const total = st.pins.filter(p => p.disc === k && !p.done && (p.plan === k || p.plan === "geral" || p.plan === k + "-old")).length;
+      return h("div", { key: k, className: "pp-stat" }, h("span", { className: "pp-stat__k" }, this.dot(discColor(k)), DISC[k].name), h("span", { className: "pp-stat__n", "aria-label": plural(total, "pendente", "pendentes") }, total));
+    });
+    const help = { key: "local", lines: ["Soma os pins pendentes de cada disciplina.", "Conta os da planta dela, os da Geral e os da revisão anterior."] };
+    return h("div", { style: { display: "grid", gridTemplateColumns: desk ? "minmax(0,1fr) minmax(0,1fr)" : "minmax(0,1fr)", gap: desk ? "var(--space-8)" : "var(--space-6)", alignItems: "start" } },
+      h("section", { style: { display: "grid", gap: "var(--space-3)" } }, this.sectionHead("Pendentes", null, null, help), h("div", { className: "pp-stats" }, tiles)),
+      h("section", { style: { display: "grid", gap: "var(--space-3)" } }, this.sectionHead("Tipologia A", h("span", { className: "pp-count" }, plural(ROOMS.length, "cômodo", "cômodos"))),
+        h("div", { className: "pp-rooms" }, ROOMS.map(r => h("span", { key: r.name, className: "pp-room" }, r.name)))));
+  }
+  plantaBody(desk) {
+    const DS = this.DS(), h = React.createElement, st = this.state;
+    const seg = h(DS.SegmentedControl, { block: !desk, label: "Ver", value: st.view, onChange: v => this.setState({ view: v, sel: null, draft: null }), options: [{ value: "planta", label: "Planta" }, { value: "local", label: "Local" }] });
+    const top = desk ? h("div", { style: { justifySelf: "start" } }, seg) : seg;
+    if (st.view === "local") return [h("div", { key: "s", style: desk ? { display: "flex", justifyContent: "flex-end" } : null }, seg), h("div", { key: "l" }, this.localBody(desk))];
+    const panel = st.move ? this.movePanel(desk) : st.draft ? this.formPanel(desk) : st.sel != null && st.pins.some(p => p.n === st.sel) ? this.detailPanel(desk) : this.listPanel(desk);
+    if (desk) return [
+      h("div", { key: "g", style: { display: "grid", gridTemplateColumns: "minmax(0,1fr) 440px", gap: "var(--space-6)", alignItems: "start" } },
+        h("div", { style: { display: "grid", gap: "var(--space-3)", minWidth: 0 } }, h("div", { style: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: "var(--space-4)" } }, this.planChips(), seg), this.viewer(desk)),
+        h("aside", { "aria-label": "Pins", style: { position: "sticky", top: "16px", display: "grid", gap: "var(--space-4)" } }, panel))];
+    return [h("div", { key: "s" }, top), h("div", { key: "c" }, this.planChips()), h("div", { key: "v" }, this.viewer(desk)), h("div", { key: "p" }, panel)];
+  }
+
+  // Subir planta: the file comes from the device picker; a PDF page keeps its own title as the name.
+  upSteps(u) { return u.kind === "pdf" ? ["page", "crop", "place"] : ["crop", "place"]; }
+  setUp(patch) { this.setState(s => ({ up: Object.assign({}, s.up, typeof patch === "function" ? patch(s.up) : patch) })); }
+  pickPage(pg) { this.setUp({ page: pg.n, name: pg.title || PDF.base + ", página " + pg.n, nameFrom: pg.title ? "page" : "file" }); }
+  pagesGrid(desk) {
+    const h = React.createElement, u = this.state.up;
+    return h("div", { className: "pp-pages", role: "group", "aria-label": "Páginas do PDF" },
+      PAGES.map(pg => h("button", { key: pg.n, type: "button", className: "pp-page", "aria-pressed": u.page === pg.n, onClick: () => this.pickPage(pg) },
+        h("span", { className: "pp-page__thumb", style: { aspectRatio: "400 / 280" } }, pageSvg(h, pg.kind, { small: true })),
+        h("span", { className: "pp-page__name" }, pg.title || "Página " + pg.n),
+        h("span", { className: "pp-page__name", style: { fontWeight: 400, color: "var(--muted-foreground)", marginTop: "-6px" } }, pg.title ? "Página " + pg.n : "Sem título"),
+        u.page === pg.n ? h("span", { className: "pp-page__check", "aria-hidden": true }, this.ic("check", 16)) : null)));
+  }
+  cropBlock(desk) {
+    const DS = this.DS(), h = React.createElement, u = this.state.up;
+    const pg = u.kind === "pdf" ? PAGES.find(p => p.n === u.page) : null;
+    if (u.kind === "pdf" && !pg) return h("div", { className: "pp-cropv", style: { aspectRatio: "400 / 280", display: "grid", placeItems: "center" } }, this.muted("Escolha a página."));
+    const c = u.crop, g = this.cgeo(), q = this.cpan(), z = u.cz || 1, W = g.W;
+    const X = f => g.ox + q.px + z * f * g.PW, Y = f => g.oy + q.py + z * f * g.PH;
+    const on = !!u.cropping;
+    const handles = !on ? null : [[0, 0], [1, 0], [1, 1], [0, 1]].map((k, i) => h("span", { key: i, className: "pp-crop__h", "data-c": i, style: { left: X(c.x + c.w * k[0]) + "px", top: Y(c.y + c.h * k[1]) + "px" }, onPointerDown: this.cropDown("corner", i) }, h("span")));
+    return h("div", { style: { display: "grid", gap: "var(--space-3)" } },
+      h("div", { ref: this.cropRef, className: "pp-cropv" + (desk ? "" : " pp-bleed") + (z > 1 ? " pp-cropv--zoomed" : ""), style: W ? { height: g.VH + "px" } : { aspectRatio: "400 / 280" }, onPointerDown: this.cropPanDown, "aria-label": on ? "Recorte da planta" : "Prévia da planta" },
+        W ? [
+          h("div", { key: "pg", className: "pp-cropv__page", style: { left: X(0) + "px", top: Y(0) + "px", width: z * g.PW + "px", height: z * g.PH + "px" } }, u.kind === "pdf" ? pageSvg(h, pg.kind) : photoSvg(h)),
+          on ? h("div", { key: "box", className: "pp-crop__box", style: { left: X(c.x) + "px", top: Y(c.y) + "px", width: z * c.w * g.PW + "px", height: z * c.h * g.PH + "px" }, onPointerDown: this.cropDown("move") }) : null,
+          handles,
+          !on || u.touched ? null : h("div", { key: "hint", className: "pp-pill" }, this.ic("maximize", 16), h("span", { className: "pp-pill__t" }, "Arraste os cantos até a unidade")),
+          h("div", { key: "zoom", className: "pp-zoom", onPointerDown: e => e.stopPropagation() },
+            h("button", { type: "button", "aria-label": "Aproximar", disabled: z >= 4, onClick: () => this.cropZoom(1.5) }, this.ic("plus", 20)),
+            h("button", { type: "button", "aria-label": "Afastar", disabled: z <= 1, onClick: () => this.cropZoom(1 / 1.5) }, this.ic("minus", 20))),
+          h("button", { key: "tool", type: "button", className: "pp-tool", onPointerDown: e => e.stopPropagation(),
+            onClick: () => this.setUp(on ? { cropping: false, crop: { x: 0, y: 0, w: 1, h: 1 }, cz: 1, cpx: 0, cpy: 0 } : { cropping: true, crop: { x: 0.1, y: 0.1, w: 0.8, h: 0.8 }, touched: false }) },
+            this.ic(on ? "maximize" : "crop", 18), on ? (u.kind === "pdf" ? "Página inteira" : "Imagem inteira") : "Recortar")] : null));
+  }
+  // Façade: the same rule as the structure façade (RF-203): every unit name whole, a floor breaks into equal rows when they do not fit.
+  facCols(desk) {
+    const st = this.state, label = desk ? 32 : 44, gap = 4, longest = Math.max(...FLOORS.map(f => unitId(f, "01").length)), cell = Math.max(44, Math.ceil(longest * 8.4 + 12)), n = FINALS.length;
+    if (!st.fw) return n;
+    const perRow = Math.max(1, Math.floor((st.fw - label - gap + gap) / (cell + gap)));
+    const rows = Math.ceil(n / perRow); return Math.ceil(n / rows);
+  }
+  facade(desk) {
+    const h = React.createElement, u = this.state.up, on = new Set(u.units);
+    const toggle = ids => { const all = ids.every(id => on.has(id)); const next = new Set(on); ids.forEach(id => all ? next.delete(id) : next.add(id)); this.setUp({ units: Array.from(next) }); };
+    const col = fin => FLOORS.map(f => unitId(f, fin));
+    const cols = this.facCols(desk), rows = Math.ceil(FINALS.length / cols) > 1;
+    const grid = { gridTemplateColumns: "repeat(" + cols + ", minmax(0,1fr))" };
+    return h("div", { ref: this.facRef, className: "pp-fac", style: { "--fl": (desk ? 32 : 44) + "px" }, role: "group", "aria-label": "Unidades da Torre A" },
+      h("div", { className: "pp-floor pp-floor--head" }, h("span"),
+        h("div", { className: "pp-floor__cells", style: grid }, FINALS.map(fin => { const ids = col(fin), all = ids.every(id => on.has(id)); return h("button", { key: fin, type: "button", className: "pp-fin", "aria-pressed": all, "aria-label": "Final " + fin + " em todos os andares", onClick: () => toggle(ids) }, fin); }))),
+      FLOORS.map(f => h("div", { key: f, className: "pp-floor" + (rows ? " pp-floor--rows" : "") },
+        h("button", { type: "button", className: "pp-axis", "aria-label": "Marcar o " + f + "º andar", onClick: () => toggle(FINALS.map(fin => unitId(f, fin))) }, f),
+        h("div", { className: "pp-floor__cells", style: grid }, FINALS.map(fin => { const id = unitId(f, fin); return h("button", { key: id, type: "button", className: "pp-cell", "aria-pressed": on.has(id), onClick: () => toggle([id]) }, id); })))));
+  }
+  placeForm(desk) {
+    const DS = this.DS(), h = React.createElement, st = this.state, u = st.up;
+    const radios = [null].concat(DISC_KEYS).map(k => {
+      const key = k || "geral";
+      return h("label", { key: key, className: "es-radio" },
+        h("input", { type: "radio", name: "pp-disc", checked: u.disc === k, onChange: () => this.setUp({ disc: k }) }),
+        h("span", { style: { display: "inline-flex", alignItems: "center", gap: "var(--space-2)", fontSize: "var(--text-base)" } }, this.dot(discColor(k)), discName(k)));
+    });
+    const cur = st.plans[u.disc || "geral"];
+    return h("div", { style: { display: "grid", gap: "var(--space-6)" } },
+      this.field("Nome da planta", h(DS.Input, { id: "pp-name", value: u.name, onChange: e => this.setUp({ name: e.target.value, nameFrom: null }) }),
+        { id: "pp-name", hint: u.nameFrom === "page" ? "Veio do título da página no PDF." : u.nameFrom === "file" ? "Veio do nome do arquivo." : null }),
+      h("fieldset", { style: { border: 0, margin: 0, padding: 0, display: "grid", gap: "var(--space-2)" } },
+        h("legend", { className: "pp-label", style: { padding: 0, marginBottom: "var(--space-2)" } }, "Disciplina"),
+        h("div", { className: "pp-card" }, radios),
+        cur ? h("div", { className: "pp-swap", role: "status" }, this.ic("layers", 20), h("div", null, h("b", null, "Substitui " + cur.name), h("span", null, "A atual vira revisão anterior, com os pins dela."))) : null),
+      h("div", { style: { display: "grid", gap: "var(--space-3)" } },
+        h("div", { style: { display: "flex", alignItems: "baseline", justifyContent: "space-between" } }, h("span", { className: "pp-label" }, "Unidades"), h("span", { className: "pp-count" }, plural(u.units.length, "unidade", "unidades"))),
+        this.facade(desk)));
+  }
+  saveUpload = () => {
+    const st = this.state, u = st.up, key = u.disc || "geral";
+    const plans = clone(st.plans); let pins = st.pins;
+    if (plans[key]) {
+      pins = pins.map(p => p.plan === key ? Object.assign({}, p, { plan: key + "-old" }) : p);
+      plans[key] = { key, disc: u.disc, name: u.name.trim() || "Planta", olderName: plans[key].name, olderDate: "15/12/2026" };
+    } else plans[key] = { key, disc: u.disc, name: u.name.trim() || "Planta" };
+    const n = u.units.length, kind = u.kind, disc = u.disc;
+    this.go("planta", { plans, pins, plan: key, up: null, view: "planta", sel: null, draft: null, z: 1, px: 0, py: 0, filter: "pend" });
+    this.toastFor(n === 1 ? "Planta salva na 901." : "Planta salva em " + plural(n, "unidade", "unidades") + ".",
+      kind === "pdf" ? { label: "Outra página", go: () => this.go("subir", { up: newUpload("pdf", disc), toast: null }) } : null);
+  };
+  upBody(desk) {
+    const DS = this.DS(), h = React.createElement, st = this.state, u = st.up;
+    const steps = this.upSteps(u), names = { page: "Página", crop: "Prévia", place: "Detalhes" };
+    const n = u.units.length, saveLabel = n === 1 ? "Salvar na 901" : "Salvar em " + plural(n, "unidade", "unidades");
+    const noPage = u.kind === "pdf" && !u.page;
+    if (desk) {
+      return [h("div", { key: "g", style: { display: "grid", gridTemplateColumns: "minmax(0,1fr) 380px", gap: "var(--space-8)", alignItems: "start" } },
+        h("div", { style: { display: "grid", gap: "var(--space-6)", minWidth: 0 } },
+          u.kind === "pdf" ? h("section", { style: { display: "grid", gap: "var(--space-3)" } }, this.sectionHead("Página"), this.pagesGrid(desk)) : null,
+          h("section", { style: { display: "grid", gap: "var(--space-3)" } }, this.sectionHead("Prévia"), this.cropBlock(desk))),
+        h("aside", { style: { position: "sticky", top: "16px", display: "grid", gap: "var(--space-6)", padding: "var(--space-5)", borderRadius: "var(--radius-xl)", background: "var(--card)", boxShadow: "var(--ring-hairline)" } },
+          this.placeForm(desk),
+          h("div", { style: { display: "flex", gap: "var(--space-2)" } },
+            h(DS.Button, { variant: "outline", style: { flex: "1 1 0" }, onClick: () => this.go("planta", { up: null }) }, "Cancelar"),
+            h(DS.Button, { style: { flex: "2 1 0" }, disabled: noPage, onClick: this.saveUpload }, saveLabel))))];
+    }
+    const cur = Math.min(u.step, steps.length - 1), step = steps[cur];
+    const progress = h("ol", { className: "pp-steps", "aria-label": "Passos" },
+      steps.map((s, i) => h("li", { key: s, className: "pp-step", "data-s": i < cur ? "done" : i === cur ? "cur" : "next", "aria-current": i === cur ? "step" : undefined },
+        i < cur ? this.ic("check", 16) : h("span", { className: "pp-step__n" }, i + 1), names[s])));
+    const content = step === "page" ? this.pagesGrid(desk) : step === "crop" ? this.cropBlock(desk) : this.placeForm(desk);
+    const move = d => { this.setUp({ step: cur + d }); const sc = this.scrollRef.current; if (sc) sc.scrollTop = 0; };
+    this.upBar = h("div", { style: { display: "flex", gap: "var(--space-2)" } },
+      cur > 0 ? h(DS.Button, { size: "lg", variant: "outline", style: { flex: "1 1 0" }, onClick: () => move(-1) }, "Voltar") : null,
+      cur < steps.length - 1 ? h(DS.Button, { size: "lg", style: { flex: "2 1 0" }, disabled: step === "page" && noPage, onClick: () => move(1) }, "Continuar")
+        : h(DS.Button, { size: "lg", style: { flex: "2 1 0" }, onClick: this.saveUpload }, saveLabel));
+    return [h("div", { key: "p" }, progress), h("div", { key: "c" }, content)];
+  }
+
+  // Empresas da obra: who fixes each discipline. A company with pins is deactivated, never deleted, and its pins stay with it.
+  coPend(c) { return this.state.pins.filter(p => p.co === c.id && !p.done).length + c.elsewhere; }
+  coRow(c) {
+    const h = React.createElement;
+    const pend = this.coPend(c);
+    const items = c.active
+      ? [{ label: "Editar", icon: "pencil", go: () => this.openCo(c) }, "sep", { label: "Desativar", icon: "archive", go: () => this.setState({ dialog: { kind: "coDeact", id: c.id } }) }]
+      : [{ label: "Editar", icon: "pencil", go: () => this.openCo(c) }, { label: "Reativar", icon: "archive-restore", go: () => { this.setState({ cos: this.state.cos.map(x => x.id === c.id ? Object.assign({}, x, { active: true }) : x) }); this.toastFor(c.name + " voltou para a lista de pin novo."); } }];
+    return h("div", { key: c.id, className: "es-row" },
+      h("button", { type: "button", className: "es-row__link", onClick: () => this.openCo(c) },
+        h("span", { className: "es-row__text" },
+          h("span", { className: "es-row__name", style: c.active ? null : { color: "var(--muted-foreground)" } }, c.name),
+          h("span", { className: "es-row__meta", style: { display: "flex", alignItems: "center", gap: "var(--space-2)", flexWrap: "wrap" } },
+            c.disc.map(k => h("span", { key: k, style: { display: "inline-flex", alignItems: "center", gap: "6px" } }, this.dot(DISC[k].color), DISC[k].name)),
+            h("span", { "aria-hidden": true }, "·"), h("span", null, pend ? plural(pend, "pendente", "pendentes") : "nenhum pendente")))),
+      this.menuEl("co-" + c.id, items, this.dots("Ações de " + c.name), "Ações de " + c.name));
+  }
+  openCo(c) {
+    const draft = c ? { id: c.id, name: c.name, disc: c.disc.slice(), err: false } : { id: null, name: "", disc: [], err: false };
+    if (this.isDesk()) this.setState({ dialog: { kind: "coEdit" }, coDraft: draft, menu: null });
+    else this.setState({ sheet: { kind: "coEdit" }, coDraft: draft, menu: null });
+  }
+  saveCo = () => {
+    const st = this.state, d = st.coDraft;
+    if (!d.name.trim()) return this.setState({ coDraft: Object.assign({}, d, { err: true }) });
+    const cos = d.id ? st.cos.map(c => c.id === d.id ? Object.assign({}, c, { name: d.name.trim(), disc: d.disc }) : c)
+      : st.cos.concat([{ id: "n" + st.cos.length, name: d.name.trim(), disc: d.disc, active: true, elsewhere: 0 }]);
+    this.setState({ cos, coDraft: null, sheet: null, dialog: null });
+    this.toastFor(d.id ? "Empresa salva." : d.name.trim() + " entrou na obra.");
+  };
+  coForm() {
+    const DS = this.DS(), h = React.createElement, d = this.state.coDraft;
+    const set = patch => this.setState({ coDraft: Object.assign({}, d, patch) });
+    return h("div", { style: { display: "grid", gap: "var(--space-5)" } },
+      this.field("Nome", h(DS.Input, { id: "pp-co-name", value: d.name, invalid: d.err, onChange: e => set({ name: e.target.value, err: false }) }), { id: "pp-co-name", error: d.err ? "Escreva o nome da empresa." : null }),
+      h("fieldset", { style: { border: 0, margin: 0, padding: 0, display: "grid", gap: "var(--space-2)" } },
+        h("legend", { className: "pp-label", style: { padding: 0, marginBottom: "var(--space-2)" } }, "Disciplinas"),
+        h("div", { className: "pp-card", style: { padding: "0 var(--space-4)" } }, DISC_KEYS.map((k, i) => h("div", { key: k, style: { borderTop: i ? "1px solid var(--border)" : 0, padding: "var(--space-1) 0" } },
+          h(DS.Checkbox, { label: DISC[k].name, checked: d.disc.includes(k), onChange: e => set({ disc: e.target.checked ? DISC_KEYS.filter(x => x === k || d.disc.includes(x)) : d.disc.filter(x => x !== k) }) }))))));
+  }
+  empresasBody(desk) {
+    const DS = this.DS(), h = React.createElement, st = this.state;
+    const on = st.cos.filter(c => c.active), off = st.cos.filter(c => !c.active);
+    const add = h("div", { key: "add", className: "es-row", style: { paddingLeft: "var(--space-2)" } }, h(DS.Button, { variant: "ghost", iconStart: this.ic("plus", 18), style: { color: "var(--primary)" }, onClick: () => this.openCo(null) }, "Nova empresa"));
+    return h("div", { style: { display: "grid", gap: desk ? "var(--space-8)" : "var(--space-6)", maxWidth: desk ? "44rem" : "none" } },
+      h("section", { style: { display: "grid", gap: "var(--space-3)" } }, this.sectionHead("Ativas", h("span", { className: "pp-count" }, on.length)), h("div", { className: "pp-card" }, on.map(c => this.coRow(c)).concat(desk ? [] : [add]))),
+      off.length ? h("section", { style: { display: "grid", gap: "var(--space-3)" } }, this.sectionHead("Desativadas", h("span", { className: "pp-count" }, off.length), null, { key: "off", lines: ["Não aparecem na lista de pin novo.", "Os pins delas continuam com elas."] }), h("div", { className: "pp-card" }, off.map(c => this.coRow(c)))) : null);
+  }
+
+  fileRows() {
+    const h = React.createElement;
+    const row = (kind, f, meta) => h("button", { key: kind, type: "button", className: "es-row", style: { width: "100%", border: 0, borderTop: kind === "img" ? "1px solid var(--border)" : 0, background: "none", color: "inherit", font: "inherit", textAlign: "left", cursor: "pointer", padding: "var(--space-2) var(--space-4)" }, onClick: () => this.pickFile(kind) },
+      h("span", { style: { display: "inline-grid", placeItems: "center", width: "40px", height: "40px", borderRadius: "var(--radius-lg)", background: "var(--muted)", color: "var(--muted-foreground)", flex: "none" } }, this.ic(kind === "pdf" ? "file-text" : "image", 20)),
+      h("span", { className: "es-row__text" }, h("span", { className: "es-row__name" }, f.file), h("span", { className: "es-row__meta" }, meta)));
+    return h("div", { className: "pp-card" }, row("pdf", PDF, "PDF · 4 páginas · " + PDF.size), row("img", IMG, "Imagem · " + IMG.size));
+  }
+  dialogParts(desk) {
+    const DS = this.DS(), h = React.createElement, st = this.state, dg = st.dialog;
+    if (!dg) return null;
+    const close = () => this.setState({ dialog: null });
+    const out = (title, body, cancel, action, role, max) => ({ title, role: role || "dialog", max: max || "28rem", body,
+      footer: h(React.Fragment, null, h(DS.Button, { key: "c", variant: "outline", onClick: close }, cancel), action ? h(DS.Button, { key: "a", variant: action.variant || "default", onClick: action.go }, action.label) : null) });
+    const plan = st.plans[st.plan];
+    if (dg.kind === "rename") return out("Renomear planta",
+      this.field("Nome da planta", h(DS.Input, { id: "pp-rename", value: dg.value, onChange: e => this.setState({ dialog: Object.assign({}, dg, { value: e.target.value }) }) }), { id: "pp-rename" }),
+      "Cancelar", { label: "Salvar", go: () => { const plans = clone(st.plans); plans[st.plan].name = dg.value.trim() || plan.name; this.setState({ plans, dialog: null }); this.toastFor("Planta renomeada."); } });
+    if (dg.kind === "delPlan") {
+      const n = st.pins.filter(p => p.plan === st.plan).length;
+      return out("Apagar a planta " + plan.name + "?", n ? this.facts([["trash-2", plural(n, "pin sai", "pins saem") + " junto."], ["camera", "As fotos e os comentários também."]]) : this.muted("Ela não tem pin."), "Cancelar",
+        { label: "Apagar planta", variant: "destructive", go: () => { const plans = clone(st.plans); delete plans[st.plan]; this.setState({ plans, pins: st.pins.filter(p => p.plan !== st.plan), plan: "geral", dialog: null, sel: null, draft: null }); this.toastFor("Planta apagada."); } }, "alertdialog");
+    }
+    if (dg.kind === "revs") {
+      const old = st.pins.filter(p => p.plan === st.plan + "-old" && !p.done);
+      return out("Revisão anterior", [
+        h("div", { key: "n", style: { display: "grid", gap: "2px" } }, h("span", { style: { fontWeight: 600 } }, plan.olderName), h("span", { className: "es-row__meta" }, "Guardada em " + plan.olderDate)),
+        old.length ? h("div", { key: "l", className: "pp-pins" }, old.map(p => this.pinCard(p, desk, false, h(DS.Button, { variant: "outline", size: desk ? "sm" : "md", iconStart: this.ic("map-pin", 16), onClick: () => this.startMove(p.n, st.plan) }, "Mover")))) : this.muted("Nenhum pendente nela.", { key: "e" }),
+        old.length ? this.muted("Mover leva o pin para a planta atual.", { key: "m" }) : null], "Fechar", null, "dialog", "32rem");
+    }
+    if (dg.kind === "delPin") {
+      const p = st.pins.find(x => x.n === dg.n);
+      const lost = [p.photos ? plural(p.photos, "foto", "fotos") : null, p.comments.length ? plural(p.comments.length, "comentário", "comentários") : null].filter(Boolean);
+      return out("Excluir o pin " + p.n + "?", this.muted(lost.length ? lost.join(" e ") + " saem junto." : "Não dá para desfazer."), "Cancelar",
+        { label: "Excluir pin", variant: "destructive", go: () => { this.setState({ pins: st.pins.filter(x => x.n !== p.n), dialog: null, sel: null }); this.toastFor("Pin " + p.n + " excluído."); } }, "alertdialog");
+    }
+    if (dg.kind === "moveTo") {
+      const p = st.pins.find(x => x.n === dg.n);
+      return out("Mover o pin " + p.n + " para", h("div", { className: "pp-card" }, this.moveTargets(p).map(k => h("button", { key: k, type: "button", className: "es-row", style: { width: "100%", border: 0, borderTop: k === "geral" ? 0 : "1px solid var(--border)", background: "none", color: "inherit", font: "inherit", textAlign: "left", cursor: "pointer" }, onClick: () => this.startMove(p.n, k) },
+        this.dot(discColor(st.plans[k].disc)), h("span", { className: "es-row__name", style: { flex: 1 } }, st.plans[k].name), this.ic("chevron-right", 18, { color: "var(--muted-foreground)" })))), "Cancelar", null);
+    }
+    if (dg.kind === "picker") return out("Escolher arquivo", this.fileRows(), "Cancelar", null, "dialog", "30rem");
+    if (dg.kind === "coEdit") return out(st.coDraft.id ? "Editar empresa" : "Nova empresa", this.coForm(), "Cancelar", { label: "Salvar", go: this.saveCo }, "dialog", "28rem");
+    if (dg.kind === "coDeact") {
+      const c = st.cos.find(x => x.id === dg.id), pend = this.coPend(c);
+      return out("Desativar " + c.name + "?", this.facts([["map-pin-off", "Sai da lista de pin novo."], pend ? ["map-pin", plural(pend, "pendente continua", "pendentes continuam") + " com ela."] : null]), "Cancelar",
+        { label: "Desativar", go: () => { this.setState({ cos: st.cos.map(x => x.id === c.id ? Object.assign({}, x, { active: false }) : x), dialog: null }); this.toastFor(c.name + " desativada."); } }, "alertdialog");
+    }
+    return null;
+  }
+  sheetEl(desk) {
+    const DS = this.DS(), h = React.createElement, st = this.state, sh = st.sheet;
+    if (!sh || !DS.Sheet) return null;
+    const close = () => this.setState({ sheet: null, coDraft: null });
+    if (sh.kind === "picker") {
+      if (desk) return null;
+      return h(DS.Sheet, { open: true, contained: true, onClose: close, title: "Escolher arquivo", description: "No celular, abre o seletor de arquivos." }, this.fileRows());
+    }
+    if (sh.kind === "coEdit" && st.coDraft) return h(DS.Sheet, { open: true, contained: true, onClose: close, title: st.coDraft.id ? "Editar empresa" : "Nova empresa",
+      footer: h(React.Fragment, null, h(DS.Button, { variant: "outline", size: "lg", onClick: close }, "Cancelar"), h(DS.Button, { size: "lg", block: true, onClick: this.saveCo }, "Salvar")) }, this.coForm());
+    return null;
+  }
+
+  renderVals() {
+    const DS = this.DS(), h = React.createElement, st = this.state;
+    const desk = this.isDesk(), dark = this.isDark(), scr = st.screen;
+    const user = this.role() === "assistant" ? { name: "Paula Rocha", email: "paula.rocha@construtoraatlas.com.br" } : USER;
+    const chev = DS.Icon ? h(DS.Icon, { name: "chevron-down", size: 16, style: { color: "var(--muted-foreground)" } }) : null;
+    const menuTrigger = DS.Button ? h(DS.Button, { variant: "ghost", size: desk ? "md" : "icon", "aria-label": "Conta de " + user.name, style: desk ? { paddingInline: "var(--space-1) var(--space-2)", gap: "var(--space-2)", fontSize: "var(--text-sm)" } : null },
+      h(DS.Avatar, { name: user.name, size: "md" }), desk ? h("span", null, user.name) : null, desk ? chev : null) : h("span");
+    let backLabel = "9º andar", goBack = this.noop, title = "901", titleFont = "var(--font-mono)", meta = null, mobileAction = null, deskActions = null, body = null, bottomBar = null;
+    if (DS.Button) {
+      if (scr === "planta") {
+        meta = h("span", null, "Unidade · Torre A · 9º andar");
+        const items = [{ label: "Subir planta", icon: "upload", go: () => this.startUpload(null) }, { label: "Empresas da obra", icon: "users", go: () => this.go("empresas") }];
+        const pageMenu = this.menuEl("page", items, h(DS.Button, { variant: "outline", size: "icon", "aria-label": "Ações da 901" }, this.ic("ellipsis", 20)), "Ações da 901");
+        if (desk) deskActions = h(React.Fragment, null, h(DS.Button, { variant: "outline", iconStart: this.ic("upload", 18), onClick: () => this.startUpload(null) }, "Subir planta"), pageMenu);
+        else mobileAction = pageMenu;
+        body = this.plantaBody(desk);
+        if (!desk && st.view === "planta") {
+          if (st.move) bottomBar = h("div", null, this.moveActions);
+          else if (st.draft) bottomBar = h("div", { style: { display: "flex", gap: "var(--space-2)" } }, this.formActions);
+          else if (st.sel != null && st.pins.some(p => p.n === st.sel)) bottomBar = h("div", { style: { display: "flex", gap: "var(--space-2)" } }, this.pinActions);
+        }
+      } else if (scr === "subir" && st.up) {
+        const u = st.up, f = u.kind === "pdf" ? PDF : IMG;
+        backLabel = "901"; goBack = e => { this.noop(e); this.go("planta", { up: null }); };
+        title = "Subir planta"; titleFont = "var(--font-sans)";
+        meta = h("span", { className: "pp-file" }, this.ic(u.kind === "pdf" ? "file-text" : "image", 16), h("span", null, f.file + (u.kind === "pdf" ? " · 4 páginas" : "")),
+          h("button", { type: "button", className: "es-back", style: { marginLeft: "var(--space-1)", color: "var(--primary)" }, onClick: () => this.startUpload(u.disc) }, "Trocar"));
+        body = this.upBody(desk);
+        if (!desk) bottomBar = this.upBar;
+      } else if (scr === "empresas") {
+        backLabel = "Configuração da obra"; goBack = this.noop; title = "Empresas da obra"; titleFont = "var(--font-sans)";
+        meta = h("span", null, OBRA);
+        if (desk) deskActions = h(DS.Button, { iconStart: this.ic("plus", 18), onClick: () => this.openCo(null) }, "Nova empresa");
+        body = this.empresasBody(desk);
+      }
+    }
+    const dp = DS.Button ? this.dialogParts(desk) : null;
+    const tt = st.toast;
+    return {
+      rootRef: this.rootRef, scrollRef: this.scrollRef, noop: this.noop,
+      themeClass: (dark ? "dark" : "") + (desk ? " pp-d" : " no-m"),
+      rootH: this.props.framed ? "100%" : "100dvh",
+      scrollbarWidth: desk ? "auto" : "none",
+      headerH: desk ? "64px" : "56px",
+      pad: desk ? "var(--page-pad-desktop)" : "var(--page-pad)",
+      logoTone: dark ? "white" : "gradient", logoSize: desk ? 32 : 28,
+      user, menuTrigger, accountOpen: st.menu === "account",
+      onMenuOpenChange: v => this.setState({ menu: v ? "account" : null }),
+      themeOptions: DS.Icon ? [{ value: "light", icon: h(DS.Icon, { name: "sun", size: 18 }), ariaLabel: "Tema claro" }, { value: "dark", icon: h(DS.Icon, { name: "moon", size: 18 }), ariaLabel: "Tema escuro" }] : [],
+      themeValue: dark ? "dark" : "light", onTheme: v => this.setState({ dark: v === "dark" }),
+      logoutIcon: DS.Icon ? h(DS.Icon, { name: "log-out", size: 20 }) : null,
+      bandPad: desk ? "var(--space-4) var(--page-pad-desktop) var(--space-6)" : "var(--space-1) var(--page-pad) var(--space-5)",
+      backLabel, goBack, mobileAction, deskActions,
+      titleSize: desk ? "var(--text-3xl)" : "var(--text-2xl)", titleFont, title, meta,
+      mainMax: "var(--content-max-wide)",
+      mainPad: desk ? "var(--space-6) var(--page-pad-desktop) var(--space-12)" : "var(--space-4) var(--page-pad) var(--space-8)",
+      mainGap: desk ? "var(--space-5)" : "var(--space-4)",
+      body, bottomBar,
+      sheet: this.sheetEl(desk),
+      dialogTitle: dp ? dp.title : "", dialogRole: dp ? dp.role : "dialog", dialogBody: dp ? dp.body : null, dialogFooter: dp ? dp.footer : null,
+      dialogOpen: !!dp, dialogMax: desk && dp ? dp.max : "none",
+      closeDialog: () => this.setState({ dialog: null }),
+      toast: tt ? tt.text : null,
+      toastTone: tt ? tt.tone : "default",
+      toastAction: tt && tt.action && DS.Button ? h(DS.Button, { size: "sm", variant: "outline", onClick: tt.action.go }, tt.action.label) : null,
+      toastPos: desk ? "bottom-right" : "bottom-center",
+      toastOffset: bottomBar ? 88 : 0,
+      dismissToast: () => this.setState({ toast: null }),
+    };
+  }
+}
+</script>
+</body>
+</html>

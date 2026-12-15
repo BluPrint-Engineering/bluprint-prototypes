@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+
+<link rel="stylesheet" href="styles.css">
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+</head>
+<body>
+<x-dc>
+<helmet>
+  <meta name="design_doc_mode" content="canvas">
+  
+  
+  <style>html,body{margin:0}a{color:var(--primary)}a:hover{color:color-mix(in oklch,var(--primary),#000 15%)}</style>
+</helmet>
+<div style="padding:64px; background:var(--secondary); color:var(--foreground); font-family:var(--font-sans); display:grid; gap:72px; width:max-content">
+  <header style="display:grid; gap:8px; max-width:760px">
+    <h1 style="margin:0; font-size:var(--text-3xl); font-weight:600; letter-spacing:var(--tracking-tight)">Planta e pins · protótipo v1 · QA</h1>
+    <p style="margin:0; font-size:var(--text-base); color:var(--muted-foreground); text-wrap:pretty">Cada linha é um estado congelado das três telas: a unidade 901 (Planta, pins, Local e revisões), Subir planta e Empresas da obra. Cada linha mostra mobile 390 × 844 e desktop 1280 × 800, claro e escuro. Gerente é o papel padrão; a coluna Papel diz quando outro papel muda a tela.</p>
+  </header>
+  <sc-for list="{{ groups }}" as="g" hint-placeholder-count="4">
+    <section style="display:grid; gap:48px">
+      <h2 style="margin:0; font-size:var(--text-2xl); font-weight:600; letter-spacing:var(--tracking-tight)">{{ g.title }}</h2>
+      <sc-for list="{{ g.rows }}" as="row" hint-placeholder-count="3">
+        <div data-screen-label="{{ row.id }}" style="display:grid; gap:12px">
+          <div style="display:flex; align-items:baseline; gap:12px">
+            <span style="font-family:var(--font-mono); font-size:var(--text-sm); color:var(--muted-foreground)">{{ row.id }}</span>
+            <span style="font-size:var(--text-lg); font-weight:600">{{ row.title }}</span>
+            <span style="font-size:var(--text-sm); color:var(--muted-foreground)">{{ row.note }}</span>
+          </div>
+          <sc-if value="{{ row.placeholder }}" hint-placeholder-val="{{ true }}">
+            <div style="width:3436px; height:844px; border-radius:24px; background:var(--muted); display:grid; place-items:center; color:var(--muted-foreground); font-size:var(--text-sm)">Carregando {{ row.id }}…</div>
+          </sc-if>
+          <sc-if value="{{ row.shown }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex; gap:32px; align-items:flex-start">
+              <div style="display:grid; gap:8px"><span style="font-size:var(--text-sm); color:var(--muted-foreground)">Mobile · claro</span>
+                <div style="width:390px; height:844px; border-radius:24px; overflow:hidden; box-shadow:var(--ring-hairline),var(--shadow-md); background:#fff"><dc-import style="display:block; width:100%; height:100%" name="planta-e-pins" screen="{{ row.screen }}" state="{{ row.state }}" role="{{ row.role }}" theme="light" viewport="mobile" framed="{{ true }}" hint-size="390px,844px"></dc-import></div></div>
+              <div style="display:grid; gap:8px"><span style="font-size:var(--text-sm); color:var(--muted-foreground)">Mobile · escuro</span>
+                <div style="width:390px; height:844px; border-radius:24px; overflow:hidden; box-shadow:var(--ring-hairline),var(--shadow-md); background:#081830"><dc-import style="display:block; width:100%; height:100%" name="planta-e-pins" screen="{{ row.screen }}" state="{{ row.state }}" role="{{ row.role }}" theme="dark" viewport="mobile" framed="{{ true }}" hint-size="390px,844px"></dc-import></div></div>
+              <div style="display:grid; gap:8px"><span style="font-size:var(--text-sm); color:var(--muted-foreground)">Desktop · claro</span>
+                <div style="width:1280px; height:800px; border-radius:12px; overflow:hidden; box-shadow:var(--ring-hairline),var(--shadow-md); background:#fff"><dc-import style="display:block; width:100%; height:100%" name="planta-e-pins" screen="{{ row.screen }}" state="{{ row.state }}" role="{{ row.role }}" theme="light" viewport="desktop" framed="{{ true }}" hint-size="1280px,800px"></dc-import></div></div>
+              <div style="display:grid; gap:8px"><span style="font-size:var(--text-sm); color:var(--muted-foreground)">Desktop · escuro</span>
+                <div style="width:1280px; height:800px; border-radius:12px; overflow:hidden; box-shadow:var(--ring-hairline),var(--shadow-md); background:#081830"><dc-import style="display:block; width:100%; height:100%" name="planta-e-pins" screen="{{ row.screen }}" state="{{ row.state }}" role="{{ row.role }}" theme="dark" viewport="desktop" framed="{{ true }}" hint-size="1280px,800px"></dc-import></div></div>
+            </div>
+          </sc-if>
+        </div>
+      </sc-for>
+    </section>
+  </sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const GROUPS = [
+  ["Planta · pins sobre a planta da unidade 901", [
+    ["P1", "Planta com pins pendentes", "planta", "pins-list", "manager", "Pendentes por padrão; a barra mostra quantos estão concluídos"],
+    ["P2", "Pin aberto", "planta", "pin-detail", "manager", "Título, descrição, cômodo, disciplina, empresa, fotos e comentários"],
+    ["P3", "Pin aberto, papel assistente", "planta", "pin-detail-other", "assistant", "Assistente concluí e edita, mas não exclui pin de outra pessoa"],
+    ["P4", "Criar pin, toque na planta", "planta", "new-pin", "assistant", "Marcador no ponto tocado; título, disciplina e empresa por preencher"],
+    ["P5", "Criar pin, faltam campos", "planta", "new-pin-errors", "assistant", "O erro fica no campo do título"],
+    ["P6", "Editar pin", "planta", "edit-pin", "manager", "Disciplina e posição não mudam ao editar"],
+    ["P7", "Excluir pin", "planta", "delete-pin", "manager", "A confirmação conta o que sai junto com o pin"],
+    ["P8", "Todos os pins", "planta", "all-pins", "manager", "Concluídos aparecem em cinza"],
+    ["P9", "Aba Local", "planta", "local-tab", "manager", "Pendentes por disciplina; a explicação fica atrás do ?"],
+    ["P10", "Revisão anterior", "planta", "previous-revision", "manager", "Pins da revisão antiga, cada um com Mover"],
+    ["P11", "Mover pin de planta", "planta", "move-pin", "manager", "Destino: Geral ou a planta da própria disciplina"],
+    ["P12", "Apagar planta", "planta", "delete-plan", "manager", "Diálogo conta os pins que saem com ela"],
+  ]],
+  ["Subir planta · página, prévia e detalhes", [
+    ["S1", "Escolher a página do PDF", "subir", "pick-file", "manager", "Um arquivo por vez; a página vira a planta"],
+    ["S2", "Página escolhida", "subir", "pick-page", "manager", "A página inteira fica por padrão"],
+    ["S3", "Prévia", "subir", "preview", "manager", "Recortar é um botão extra da prévia"],
+    ["S4", "Recortar", "subir", "crop", "manager", "Zoom com +/−; Página inteira desfaz o recorte"],
+    ["S5", "Detalhes da planta", "subir", "details", "manager", "Nome, disciplina e unidades da planta"],
+    ["S6", "Imagem, detalhes", "subir", "image-details", "manager", "Imagem JPG ou PNG segue o mesmo caminho"],
+  ]],
+  ["Empresas da obra · Configuração", [
+    ["E1", "Lista de empresas", "empresas", "list", "manager", "Cada empresa mostra as disciplinas e os pendentes"],
+    ["E2", "Editar empresa", "empresas", "edit", "manager", "Nome e disciplinas"],
+    ["E3", "Nome vazio", "empresas", "edit-error", "manager", "O erro fica no campo do nome"],
+    ["E4", "Nova empresa", "empresas", "new", "manager", "Começa sem disciplina"],
+    ["E5", "Desativar empresa", "empresas", "deactivate", "assistant", "Os pins dela continuam com ela"],
+  ]],
+];
+const ORDER = GROUPS.flatMap(g => g[1].map(r => r[0]));
+class Component extends DCLogic {
+  state = { seen: 0 };
+  componentDidMount() { this.scan = setInterval(() => { if (this.state.seen >= ORDER.length) return clearInterval(this.scan); this.setState(s => ({ seen: s.seen + 1 })); }, 400); }
+  componentWillUnmount() { clearInterval(this.scan); }
+  renderVals() {
+    const seen = this.state.seen;
+    return { groups: GROUPS.map(([title, rows]) => ({ title, rows: rows.map(([id, t, screen, state, role, note]) => { const shown = ORDER.indexOf(id) < seen; return { id, title: t, screen, state, role, note: note || "", shown, placeholder: !shown }; }) })) };
+  }
+}
+</script>
+</body>
+</html>
