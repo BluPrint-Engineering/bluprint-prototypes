@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+
+<link rel="stylesheet" href="styles.css">
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+</head>
+<body>
+<x-dc>
+<helmet>
+  <meta name="design_doc_mode" content="canvas">
+  
+  
+  <style>html,body{margin:0}a{color:var(--primary)}a:hover{color:color-mix(in oklch,var(--primary),#000 15%)}</style>
+</helmet>
+<div style="padding:64px; background:var(--secondary); color:var(--foreground); font-family:var(--font-sans); display:grid; gap:72px; width:max-content">
+  <header style="display:grid; gap:8px; max-width:760px">
+    <h1 style="margin:0; font-size:var(--text-3xl); font-weight:600; letter-spacing:var(--tracking-tight)">Convite · protótipo v1 · QA</h1>
+    <p style="margin:0; font-size:var(--text-base); color:var(--muted-foreground); text-wrap:pretty">Cada linha é um estado congelado de <a href="#">Convite</a>, em mobile 390 × 844 e desktop 1280 × 800, claro e escuro. O admin e o gerente põem várias pessoas em várias obras de uma vez: quem já está na construtora entra direto, e só quem é de fora recebe o convite por e-mail. Os grupos O e E comparam onde ficam as entradas de Pessoas e da Equipe.</p>
+  </header>
+  <sc-for list="{{ groups }}" as="g" hint-placeholder-count="4">
+    <section style="display:grid; gap:48px">
+      <h2 style="margin:0; font-size:var(--text-2xl); font-weight:600; letter-spacing:var(--tracking-tight)">{{ g.title }}</h2>
+      <sc-for list="{{ g.rows }}" as="row" hint-placeholder-count="3">
+        <div data-screen-label="{{ row.id }}" style="display:grid; gap:12px">
+          <div style="display:flex; align-items:baseline; gap:12px">
+            <span style="font-family:var(--font-mono); font-size:var(--text-sm); color:var(--muted-foreground)">{{ row.id }}</span>
+            <span style="font-size:var(--text-lg); font-weight:600">{{ row.title }}</span>
+            <span style="font-size:var(--text-sm); color:var(--muted-foreground)">{{ row.note }}</span>
+          </div>
+          <sc-if value="{{ row.placeholder }}" hint-placeholder-val="{{ true }}">
+            <div style="width:3436px; height:844px; border-radius:24px; background:var(--muted); display:grid; place-items:center; color:var(--muted-foreground); font-size:var(--text-sm)">Carregando {{ row.id }}…</div>
+          </sc-if>
+          <sc-if value="{{ row.shown }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex; gap:32px; align-items:flex-start">
+              <div style="display:grid; gap:8px"><span style="font-size:var(--text-sm); color:var(--muted-foreground)">Mobile · claro</span>
+                <div style="width:390px; height:844px; border-radius:24px; overflow:hidden; box-shadow:var(--ring-hairline),var(--shadow-md); background:#fff"><dc-import style="display:block; width:100%; height:100%" name="Convite" screen="{{ row.screen }}" state="{{ row.state }}" role="{{ row.role }}" theme="light" viewport="mobile" framed="{{ true }}" hint-size="390px,844px"></dc-import></div></div>
+              <div style="display:grid; gap:8px"><span style="font-size:var(--text-sm); color:var(--muted-foreground)">Mobile · escuro</span>
+                <div style="width:390px; height:844px; border-radius:24px; overflow:hidden; box-shadow:var(--ring-hairline),var(--shadow-md); background:#081830"><dc-import style="display:block; width:100%; height:100%" name="Convite" screen="{{ row.screen }}" state="{{ row.state }}" role="{{ row.role }}" theme="dark" viewport="mobile" framed="{{ true }}" hint-size="390px,844px"></dc-import></div></div>
+              <div style="display:grid; gap:8px"><span style="font-size:var(--text-sm); color:var(--muted-foreground)">Desktop · claro</span>
+                <div style="width:1280px; height:800px; border-radius:12px; overflow:hidden; box-shadow:var(--ring-hairline),var(--shadow-md); background:#fff"><dc-import style="display:block; width:100%; height:100%" name="Convite" screen="{{ row.screen }}" state="{{ row.state }}" role="{{ row.role }}" theme="light" viewport="desktop" framed="{{ true }}" hint-size="1280px,800px"></dc-import></div></div>
+              <div style="display:grid; gap:8px"><span style="font-size:var(--text-sm); color:var(--muted-foreground)">Desktop · escuro</span>
+                <div style="width:1280px; height:800px; border-radius:12px; overflow:hidden; box-shadow:var(--ring-hairline),var(--shadow-md); background:#081830"><dc-import style="display:block; width:100%; height:100%" name="Convite" screen="{{ row.screen }}" state="{{ row.state }}" role="{{ row.role }}" theme="dark" viewport="desktop" framed="{{ true }}" hint-size="1280px,800px"></dc-import></div></div>
+            </div>
+          </sc-if>
+        </div>
+      </sc-for>
+    </section>
+  </sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const GROUPS = [
+  ["Entradas · onde ficam Pessoas e Equipe", [
+    ["O1", "Pessoas na lista de obras", "obras", "o-page", "admin", "Recomendada: um botão ao lado do título, à vista do admin"],
+    ["O2", "Pessoas no menu da conta", "obras", "o-menu", "admin", "Alternativa: um item no menu, como Tema e Sair"],
+    ["E1", "Equipe no topo da obra", "home", "e-stack", "manager", "Recomendada: até 3 rostos e +N ao lado do status; um toque abre a Equipe"],
+    ["E1b", "Equipe na Configuração da obra", "config", "e-config", "manager", "Alternativa: uma seção a mais, depois de Tipologias"],
+    ["E1c", "Equipe no topo · 5 rostos", "home", "e-stack-5", "manager", "Alternativa ao limite de 3 rostos"],
+  ]],
+  ["Pessoas da construtora · /people · só o admin", [
+    ["P1", "Lista", "people", "p-list", "admin", "Convites no topo, com Pendente e Vencido; o papel padrão e as obras de cada pessoa"],
+    ["P2", "Busca", "people", "p-search", "admin", "“gui” acha Guilherme Moura"],
+    ["P3", "Ações do convite", "people", "p-invite-menu", "admin", "Reenviar dá mais 7 dias; Cancelar tira da lista"],
+    ["P4", "Convite reenviado", "people", "p-resent", "admin", "O vencido volta a Pendente"],
+    ["P5", "Convite cancelado", "people", "p-cancelled", "admin", "Desfazer no aviso, sem diálogo"],
+    ["P6", "Só o admin", "people", "p-empty", "admin", "Construtora nova"],
+    ["D1", "Pessoa", "person", "d-person", "admin", "Papel padrão, obras e acesso de Guilherme Moura"],
+    ["D2", "Papel padrão trocado", "person", "d-default", "admin", "Um toque; as obras atuais não mudam"],
+    ["D3", "Papel numa obra", "person", "d-obra-menu", "admin", "Gerente ou Assistente nesta obra, ou Remover da obra"],
+    ["D4", "Tornar admin", "person", "d-admin", "admin", "Mais de um admin (pergunta 8)"],
+    ["D5", "Remover da construtora", "person", "d-remove", "admin", "Diz quantas obras a pessoa perde"],
+    ["D6", "Removida", "people", "d-removed", "admin", ""],
+  ]],
+  ["Equipe da obra · /projects/:id/team", [
+    ["E2", "Equipe · gerente", "team", "e-team", "manager", "Busca e filtro de papel no topo; o convite pendente; o gerente tira assistentes"],
+    ["E2b", "Busca na equipe", "team", "e-search", "manager", "“mar” acha Marcos Vieira e Lucas Martins"],
+    ["E2c", "Filtro Gerente", "team", "e-filter", "manager", "Só quem é gerente nesta obra"],
+    ["E3", "Ações de uma pessoa · admin", "team", "e-menu", "admin", "Gerente ou Assistente nesta obra, ou Remover da obra"],
+    ["E4", "Tirado da obra", "team", "e-removed", "manager", "Desfazer no aviso; a pessoa segue nas outras obras"],
+    ["E5", "Equipe · assistente", "team", "e-readonly", "assistant", "Só leitura, sem convites"],
+    ["E6", "Ações do convite · gerente", "team", "e-invite-menu", "manager", ""],
+  ]],
+  ["Adicionar pessoas · de baixo para cima no celular, diálogo no computador", [
+    ["A1", "Vazio, a partir da obra", "team", "a-empty", "manager", "Casa Moinhos já marcada; o gerente só vê as obras dele"],
+    ["A2", "Busca por nome", "team", "a-name", "manager", "“gui” mostra Guilherme Moura, da construtora"],
+    ["A3", "Já está na obra", "team", "a-in", "manager", "Paula aparece apagada"],
+    ["A4", "E-mail de fora", "team", "a-email", "manager", "Vira Convidar …"],
+    ["A5", "Ninguém com esse nome", "team", "a-none", "manager", "A busca só mostra a própria construtora"],
+    ["A6", "Lote do gerente", "team", "a-batch-manager", "manager", "Guilherme entra direto; Bruno recebe convite; duas obras; papel fixo Assistente"],
+    ["A7", "Lote do admin", "people", "a-batch-admin", "admin", "Cada pessoa com o seu papel, já preenchido"],
+    ["A8", "Trocar o papel", "people", "a-role", "admin", "Toque no papel abre as opções na própria linha"],
+    ["A9", "Convidar admin", "people", "a-admin", "admin", "Admin vê todas as obras: nenhuma marcada"],
+    ["A10", "E-mail incompleto", "team", "a-bad", "manager", ""],
+    ["A11", "Sem obra marcada", "people", "a-no-obra", "admin", "Quem já está na construtora precisa de uma obra"],
+    ["A12", "Adicionando", "team", "a-sending", "manager", ""],
+    ["A13", "Falhou", "team", "a-failed", "manager", "A lista fica; Tentar de novo"],
+    ["A14", "Pronto", "team", "a-done", "manager", "Guilherme na equipe; o convite de Bruno no topo"],
+    ["A15", "Obra nova: Nova embaixo do status", "obras", "o-new", "assistant", "Nova embaixo de Em andamento até abrir; o rodapé e o tamanho do cartão não mudam"],
+    ["A15b", "Três obras novas", "obras", "o-new-many", "assistant", "Cada obra nova com Nova; o nome comprido quebra a linha sem encostar no selo"],
+    ["A15c", "Três obras novas com um aviso só", "obras", "o-new-notice", "assistant", "Um aviso só para todas as obras novas, com quem adicionou; o X encolhe o aviso e a lista sobe sem pular"],
+  ]],
+  ["Quem é convidado", [
+    ["C1", "E-mail do convite", "email", "c-email", "assistant", "Fora do app: o e-mail em HTML que chega na caixa de entrada de quem é de fora"],
+    ["C2", "Cadastro pelo convite", "signup", "c-signup", "assistant", "Recomendada: o convite na faixa azul; o formulário só com os campos"],
+    ["C2b", "Cadastro · convite numa linha", "signup", "c-signup-inline", "assistant", "Alternativa: faixa só com a marca; o convite numa linha acima do formulário"],
+    ["C2c", "Termos abertos", "signup", "c-terms", "assistant", "Os links dos termos e da política abrem o texto sem perder o formulário; o texto é do #86"],
+    ["C3", "Preenchido", "signup", "c-filled", "assistant", "Senhas iguais aparecem em verde; Criar conta e entrar já aceita o convite"],
+    ["C4", "Erros", "signup", "c-errors", "assistant", "Senha curta e senhas diferentes"],
+    ["C5", "Criando a conta", "signup", "c-sending", "assistant", ""],
+    ["C6", "Já tem conta · Entrar", "login", "c-login", "assistant", "Quem já tem conta entra antes de aceitar"],
+    ["C7", "Aceitar ou recusar", "accept", "c-accept", "assistant", "RF-131"],
+    ["C8", "Convite dentro do app", "noorg", "c-list", "assistant", "Quem tem conta e está sem construtora vê só o convite; sem Nenhuma obra ainda embaixo"],
+    ["C8b", "Convite recusado", "noorg", "c-declined", "assistant", "Depois de Recusar, a lista vazia volta"],
+    ["C9", "Conta de outra construtora", "link", "c-other", "assistant", "Só quem recebe vê o motivo; quem convidou vê Pendente"],
+    ["C10", "Convite vencido", "link", "c-expired", "assistant", ""],
+    ["C11", "Convite já usado", "link", "c-used", "assistant", ""],
+    ["C12", "Convite cancelado", "link", "c-cancelled", "assistant", ""],
+    ["C13", "Dentro da construtora", "obras", "c-in", "assistant", "As duas obras do convite, como Assistente de obra"],
+  ]],
+  ["Senha · Esqueci minha senha", [
+    ["S1", "Entrar", "login", "s-login", "assistant", "A tela de hoje; só entra o link Esqueci minha senha"],
+    ["S2", "Esqueci minha senha", "forgot", "s-forgot", "assistant", ""],
+    ["S3", "Link enviado", "forgot", "s-sent", "assistant", "A mesma resposta para qualquer e-mail"],
+    ["S4", "E-mail de nova senha", "email", "s-email", "assistant", "Vale 1 hora"],
+    ["S5", "Nova senha", "reset", "s-reset", "assistant", "Senha nova e Confirmar senha"],
+    ["S6", "Link vencido", "link", "s-expired", "assistant", ""],
+  ]],
+];
+const ORDER = GROUPS.flatMap(g => g[1].map(r => r[0]));
+
+class Component extends DCLogic {
+  state = { seen: 0 };
+  componentDidMount() {
+    this.scan = setInterval(() => {
+      if (this.state.seen >= ORDER.length) return clearInterval(this.scan);
+      this.setState(s => ({ seen: s.seen + 1 }));
+    }, 400);
+  }
+  componentWillUnmount() { clearInterval(this.scan); }
+  renderVals() {
+    const seen = this.state.seen;
+    return {
+      groups: GROUPS.map(([title, rows]) => ({
+        title,
+        rows: rows.map(([id, t, screen, state, role, note]) => {
+          const shown = ORDER.indexOf(id) < seen;
+          return { id, title: t, screen, state, role, note: note || "", shown, placeholder: !shown };
+        }),
+      })),
+    };
+  }
+}
+</script>
+</body>
+</html>
