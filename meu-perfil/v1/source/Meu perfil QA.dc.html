@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+
+<link rel="stylesheet" href="styles.css">
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+</head>
+<body>
+<x-dc>
+<helmet>
+  <meta name="design_doc_mode" content="canvas">
+  <style>html,body{margin:0}a{color:var(--primary)}a:hover{color:color-mix(in oklch,var(--primary),#000 15%)}</style>
+</helmet>
+<div style="padding:64px; background:var(--secondary); color:var(--foreground); font-family:var(--font-sans); display:grid; gap:72px; width:max-content">
+  <header style="display:grid; gap:8px; max-width:760px">
+    <h1 style="margin:0; font-size:var(--text-3xl); font-weight:600; letter-spacing:var(--tracking-tight)">Meu perfil · protótipo v1 · QA</h1>
+    <p style="margin:0; font-size:var(--text-base); color:var(--muted-foreground); text-wrap:pretty">Cada linha é um estado congelado de <a href="meu-perfil.html">Meu perfil</a>, em celular 390 × 844 e computador 1280 × 800, claro e escuro. A pessoa muda a própria foto e o próprio nome, troca a senha e exclui a conta. O único admin da construtora não exclui a conta antes de tornar outra pessoa admin.</p>
+  </header>
+  <sc-for list="{{ groups }}" as="g" hint-placeholder-count="4">
+    <section style="display:grid; gap:48px">
+      <h2 style="margin:0; font-size:var(--text-2xl); font-weight:600; letter-spacing:var(--tracking-tight)">{{ g.title }}</h2>
+      <sc-for list="{{ g.rows }}" as="row" hint-placeholder-count="3">
+        <div data-screen-label="{{ row.id }}" style="display:grid; gap:12px">
+          <div style="display:flex; align-items:baseline; gap:12px">
+            <span style="font-family:var(--font-mono); font-size:var(--text-sm); color:var(--muted-foreground)">{{ row.id }}</span>
+            <span style="font-size:var(--text-lg); font-weight:600">{{ row.title }}</span>
+            <span style="font-size:var(--text-sm); color:var(--muted-foreground)">{{ row.note }}</span>
+          </div>
+          <sc-if value="{{ row.placeholder }}" hint-placeholder-val="{{ true }}">
+            <div style="width:3436px; height:844px; border-radius:24px; background:var(--muted); display:grid; place-items:center; color:var(--muted-foreground); font-size:var(--text-sm)">Carregando {{ row.id }}…</div>
+          </sc-if>
+          <sc-if value="{{ row.shown }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex; gap:32px; align-items:flex-start">
+              <div style="display:grid; gap:8px"><span style="font-size:var(--text-sm); color:var(--muted-foreground)">Celular · claro</span>
+                <div style="width:390px; height:844px; border-radius:24px; overflow:hidden; box-shadow:var(--ring-hairline),var(--shadow-md); background:#fff"><dc-import style="display:block; width:100%; height:100%" name="Meu perfil" screen="{{ row.screen }}" state="{{ row.state }}" role="{{ row.role }}" theme="light" viewport="mobile" framed="{{ true }}" hint-size="390px,844px"></dc-import></div></div>
+              <div style="display:grid; gap:8px"><span style="font-size:var(--text-sm); color:var(--muted-foreground)">Celular · escuro</span>
+                <div style="width:390px; height:844px; border-radius:24px; overflow:hidden; box-shadow:var(--ring-hairline),var(--shadow-md); background:#081830"><dc-import style="display:block; width:100%; height:100%" name="Meu perfil" screen="{{ row.screen }}" state="{{ row.state }}" role="{{ row.role }}" theme="dark" viewport="mobile" framed="{{ true }}" hint-size="390px,844px"></dc-import></div></div>
+              <div style="display:grid; gap:8px"><span style="font-size:var(--text-sm); color:var(--muted-foreground)">Computador · claro</span>
+                <div style="width:1280px; height:800px; border-radius:12px; overflow:hidden; box-shadow:var(--ring-hairline),var(--shadow-md); background:#fff"><dc-import style="display:block; width:100%; height:100%" name="Meu perfil" screen="{{ row.screen }}" state="{{ row.state }}" role="{{ row.role }}" theme="light" viewport="desktop" framed="{{ true }}" hint-size="1280px,800px"></dc-import></div></div>
+              <div style="display:grid; gap:8px"><span style="font-size:var(--text-sm); color:var(--muted-foreground)">Computador · escuro</span>
+                <div style="width:1280px; height:800px; border-radius:12px; overflow:hidden; box-shadow:var(--ring-hairline),var(--shadow-md); background:#081830"><dc-import style="display:block; width:100%; height:100%" name="Meu perfil" screen="{{ row.screen }}" state="{{ row.state }}" role="{{ row.role }}" theme="dark" viewport="desktop" framed="{{ true }}" hint-size="1280px,800px"></dc-import></div></div>
+            </div>
+          </sc-if>
+        </div>
+      </sc-for>
+    </section>
+  </sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const GROUPS = [
+ [
+  "Meu perfil · sem foto, nome e Salvar",
+  [
+   [
+    "P1",
+    "Meu perfil sem foto",
+    "perfil",
+    "p-empty",
+    "gerente",
+    "As iniciais no círculo de 144 px (160 px no computador); a câmera no próprio círculo"
+   ],
+   [
+    "P2",
+    "Passar o mouse ou tocar no círculo",
+    "perfil",
+    "p-hover",
+    "gerente",
+    "O círculo escurece e diz a ação"
+   ],
+   [
+    "P3",
+    "Seletor do celular",
+    "perfil",
+    "p-picker",
+    "gerente",
+    "Simulado: Fototeca, Tirar foto, Escolher arquivo. No computador abre a janela de arquivos do sistema"
+   ],
+   [
+    "P4",
+    "Ajustar foto",
+    "perfil",
+    "p-crop",
+    "gerente",
+    "Bottom sheet no celular, diálogo no computador; arrastar e aproximar"
+   ],
+   [
+    "P4b",
+    "Ajustar foto · posicionada",
+    "perfil",
+    "p-crop-set",
+    "gerente",
+    "Usar foto põe a foto no círculo, ainda sem salvar"
+   ],
+   [
+    "P5",
+    "Foto nova, falta salvar",
+    "perfil",
+    "p-pending",
+    "gerente",
+    "A foto vai junto com o nome no mesmo Salvar"
+   ],
+   [
+    "P6",
+    "Nome curto",
+    "perfil",
+    "p-name-short",
+    "gerente",
+    "3 a 120 letras, como no cadastro pelo convite"
+   ],
+   [
+    "P7",
+    "Salvando",
+    "perfil",
+    "p-saving",
+    "gerente",
+    ""
+   ],
+   [
+    "P8",
+    "Falhou ao salvar",
+    "perfil",
+    "p-failed",
+    "gerente",
+    "A foto e o nome de antes continuam; o formulário fica para tentar de novo"
+   ],
+   [
+    "P9",
+    "Perfil salvo",
+    "perfil",
+    "p-saved",
+    "gerente",
+    "A foto já aparece no topo"
+   ],
+   [
+    "P10",
+    "Sair sem salvar",
+    "perfil",
+    "p-leave",
+    "gerente",
+    "Voltar, o logo ou o menu com mudança pendente"
+   ]
+  ]
+ ],
+ [
+  "Meu perfil · com foto",
+  [
+   [
+    "F1",
+    "Com foto",
+    "perfil",
+    "p-photo",
+    "gerente",
+    "Três pontinhos no círculo"
+   ],
+   [
+    "F2",
+    "Passar o mouse ou tocar",
+    "perfil",
+    "p-photo-hover",
+    "gerente",
+    ""
+   ],
+   [
+    "F3",
+    "Opções da foto",
+    "perfil",
+    "p-options",
+    "gerente",
+    "Bottom sheet no celular, menu no computador: Trocar foto e Remover foto"
+   ],
+   [
+    "F4",
+    "Foto removida, falta salvar",
+    "perfil",
+    "p-removed",
+    "gerente",
+    "Voltam as iniciais; só vale ao tocar Salvar"
+   ]
+  ]
+ ],
+ [
+  "Menu da conta",
+  [
+   [
+    "M1",
+    "Menu da conta com foto",
+    "obras",
+    "m-menu",
+    "gerente",
+    "Meu perfil entra antes de Tema e Sair"
+   ],
+   [
+    "M2",
+    "Menu da conta sem foto",
+    "obras",
+    "m-menu-empty",
+    "gerente",
+    ""
+   ]
+  ]
+ ],
+ [
+  "Trocar senha",
+  [
+   [
+    "S1",
+    "Trocar senha",
+    "senha",
+    "s-empty",
+    "gerente",
+    "Os campos de senha nova são os do cadastro e de Nova senha"
+   ],
+   [
+    "S2",
+    "Sem a senha atual",
+    "senha",
+    "s-missing",
+    "gerente",
+    ""
+   ],
+   [
+    "S3",
+    "Senha nova curta",
+    "senha",
+    "s-short",
+    "gerente",
+    "8 a 64 caracteres, como hoje"
+   ],
+   [
+    "S4",
+    "Senhas diferentes",
+    "senha",
+    "s-differ",
+    "gerente",
+    ""
+   ],
+   [
+    "S5",
+    "Senhas iguais",
+    "senha",
+    "s-same",
+    "gerente",
+    ""
+   ],
+   [
+    "S6",
+    "Senha trocada",
+    "perfil",
+    "s-done",
+    "gerente",
+    "Os outros aparelhos saem da conta"
+   ]
+  ]
+ ],
+ [
+  "Excluir minha conta",
+  [
+   [
+    "X1",
+    "Excluir sua conta?",
+    "perfil",
+    "x-ask",
+    "gerente",
+    "Excluir conta fica desligado até digitar a senha (pergunta 7)"
+   ],
+   [
+    "X2",
+    "Senha digitada",
+    "perfil",
+    "x-typed",
+    "gerente",
+    "A exclusão vale na hora (pergunta 9)"
+   ],
+   [
+    "X3",
+    "Senha errada",
+    "perfil",
+    "x-wrong",
+    "gerente",
+    ""
+   ],
+   [
+    "X4",
+    "Único admin",
+    "perfil",
+    "x-admin",
+    "admin",
+    "Bloqueia e leva a Pessoas (pergunta 8)"
+   ]
+  ]
+ ],
+ [
+  "Onde a foto aparece",
+  [
+   [
+    "L1",
+    "A foto nos círculos de hoje e a Conta excluída",
+    "lugares",
+    "l-places",
+    "gerente",
+    "Referência: os quatro lugares e o histórico do pin depois da exclusão"
+   ]
+  ]
+ ]
+];
+const ORDER = GROUPS.flatMap(g => g[1].map(r => r[0]));
+
+class Component extends DCLogic {
+  state = { seen: 0 };
+  componentDidMount() {
+    this.scan = setInterval(() => {
+      if (this.state.seen >= ORDER.length) return clearInterval(this.scan);
+      this.setState(s => ({ seen: s.seen + 1 }));
+    }, 400);
+  }
+  componentWillUnmount() { clearInterval(this.scan); }
+  renderVals() {
+    const seen = this.state.seen;
+    return {
+      groups: GROUPS.map(([title, rows]) => ({
+        title,
+        rows: rows.map(([id, t, screen, state, role, note]) => {
+          const shown = ORDER.indexOf(id) < seen;
+          return { id, title: t, screen, state, role, note: note || "", shown, placeholder: !shown };
+        }),
+      })),
+    };
+  }
+}
+</script>
+</body>
+</html>
